@@ -52,6 +52,6 @@ const ciclos: { id: CicloPago; etiqueta: string; nota?: string }[] = [
 }
 
 html.oscuro .ciclo {
-  background: #182132;
+  background: #27231e;
 }
 </style>

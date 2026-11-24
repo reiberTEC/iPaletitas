@@ -16,27 +16,30 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 <template>
   <Teleport to="body">
     <div
-      class="ip-velo fixed inset-0 z-[60] flex items-center justify-center overscroll-contain bg-slate-950/45 p-4 font-sans"
+      class="ip-velo fixed inset-0 z-[60] flex items-end justify-center overscroll-contain p-0 font-sans sm:items-center sm:p-4"
       @click.self="emit('cerrar')"
     >
       <div
-        :class="['ip-modal max-h-[90dvh] w-full overflow-y-auto overscroll-contain rounded-2xl bg-white', ancho ?? 'max-w-lg']"
+        :class="[
+          'ip-modal max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-white sm:max-h-[90dvh] sm:rounded-xl',
+          ancho ?? 'max-w-lg',
+        ]"
         role="dialog"
         aria-modal="true"
         :aria-label="titulo"
       >
-        <header class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-          <h2 class="font-display text-lg font-semibold text-slate-900">{{ titulo }}</h2>
+        <header class="ip-modal-cabeza sticky top-0 z-10 flex items-center justify-between gap-4 px-6 pt-5 pb-3">
+          <h2 class="font-display text-xl leading-tight font-bold text-slate-900">{{ titulo }}</h2>
           <button
             type="button"
-            class="ip-boton grid size-9 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-slate-500 hover:bg-slate-100"
+            class="ip-boton -mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-slate-500 hover:bg-slate-100 hover:text-slate-900"
             aria-label="Cerrar"
             @click="emit('cerrar')"
           >
             <X class="size-5" />
           </button>
         </header>
-        <div class="p-6">
+        <div class="px-6 pt-2 pb-6">
           <slot />
         </div>
       </div>
@@ -46,30 +49,43 @@ onBeforeUnmount(() => window.removeEventListener('keydown', alTeclear))
 
 <style scoped>
 .ip-velo {
-  transition: opacity 250ms var(--ease-out);
+  background: rgb(29 26 22 / 0.5);
+  transition: opacity 200ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
   }
 }
 
+.ip-modal-cabeza {
+  background: inherit;
+}
+
 .ip-modal {
-  box-shadow:
-    0 24px 48px -12px rgb(15 23 42 / 0.28),
-    0 2px 6px rgb(15 23 42 / 0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 24px 56px -16px rgb(29 26 22 / 0.4);
   transition:
-    opacity 250ms var(--ease-out),
-    transform 250ms var(--ease-out);
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 
   @starting-style {
     opacity: 0;
-    transform: scale(0.96);
+    transform: translateY(16px);
+  }
+}
+
+@media (min-width: 640px) {
+  .ip-modal {
+    @starting-style {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ip-modal {
-    transition: opacity 200ms ease;
+    transition: opacity 180ms ease;
 
     @starting-style {
       transform: none;

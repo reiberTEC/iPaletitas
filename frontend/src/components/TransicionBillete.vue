@@ -75,7 +75,7 @@ defineExpose({ cubrir, descubrir })
   width: max(115vw, calc(115vh * 16 / 9));
   aspect-ratio: 16 / 9;
   max-width: none;
-  filter: drop-shadow(0 30px 40px rgba(15, 23, 42, 0.45));
+  filter: drop-shadow(0 30px 40px rgba(29, 26, 22, 0.45));
   will-change: transform;
   user-select: none;
 }

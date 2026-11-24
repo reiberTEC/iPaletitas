@@ -101,7 +101,7 @@ async function instalar() {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--linea-negocio, #295bdc) 85%, #475569);
+  color: color-mix(in srgb, var(--linea-negocio, #295bdc) 85%, #5c544a);
 }
 
 .instalar h2 {
@@ -109,14 +109,14 @@ async function instalar() {
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .instalar > .instalar-texto > p {
   margin: 0 0 1.5rem;
   max-width: 42rem;
   line-height: 1.55;
-  color: #475569;
+  color: #5c544a;
 }
 
 .instalar-dispositivos {
@@ -133,8 +133,8 @@ async function instalar() {
   align-items: flex-start;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--linea-negocio, #295bdc) 6%, #f8fafc);
-  color: #334155;
+  background: color-mix(in srgb, var(--linea-negocio, #295bdc) 6%, #faf8f4);
+  color: #463f37;
   font-size: 0.95rem;
   line-height: 1.45;
 }
@@ -159,7 +159,7 @@ async function instalar() {
   max-width: 36rem;
   font-size: 0.9rem;
   line-height: 1.45;
-  color: #64748b;
+  color: #786f63;
 }
 
 .instalar-ok {
@@ -168,21 +168,21 @@ async function instalar() {
 }
 
 html.oscuro .instalar h2 {
-  color: #f1f5f9;
+  color: #f3f0ea;
 }
 
 html.oscuro .instalar > .instalar-texto > p,
 html.oscuro .instalar-dispositivos li {
-  color: #cbd5e1;
+  color: #d4cdc1;
 }
 
 html.oscuro .instalar-dispositivos li {
-  background: color-mix(in srgb, var(--linea-negocio, #295bdc) 18%, #131a26);
+  background: color-mix(in srgb, var(--linea-negocio, #295bdc) 18%, #1e1b17);
 }
 
 html.oscuro .instalar-ayuda,
 html.oscuro .instalar-pasos {
-  color: #94a3b8;
+  color: #a59d90;
 }
 
 html.oscuro .instalar-ok {

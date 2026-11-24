@@ -330,13 +330,13 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 .titulo {
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 900;
-  color: #0f172a;
+  color: #1d1a16;
   letter-spacing: -1px;
   margin-bottom: 0.4rem;
 }
 
 .subtitulo {
-  color: #475569;
+  color: #5c544a;
 }
 
 .resumen-dia {
@@ -355,12 +355,12 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 
 .resumen-etiqueta {
   font-size: 0.8rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 .resumen-item strong {
   font-size: 1.3rem;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .pos-layout {
@@ -381,7 +381,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 .buscador {
   width: 100%;
   padding: 0.85rem 1.1rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7e2d9;
   border-radius: 14px;
   background: white;
   font-size: 1rem;
@@ -390,7 +390,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 }
 
 .buscador:focus {
-  border-color: #3b82f6;
+  border-color: var(--marca-500);
   box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
 }
 
@@ -402,22 +402,22 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 
 .chip {
   padding: 0.5rem 1rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7e2d9;
   border-radius: 999px;
   background: white;
-  color: #334155;
+  color: #463f37;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .chip:hover {
-  border-color: #93c5fd;
+  border-color: var(--marca-300);
 }
 
 .chip.activo {
-  border-color: #2563eb;
-  background: #2563eb;
+  border-color: var(--marca-600);
+  background: var(--marca-600);
   color: white;
 }
 
@@ -445,7 +445,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 
 .producto:hover:not(:disabled) {
   transform: translateY(-3px);
-  border-color: #93c5fd;
+  border-color: var(--marca-300);
   box-shadow: 0 14px 26px rgba(37, 99, 235, 0.15);
 }
 
@@ -471,19 +471,19 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 
 .producto-nombre {
   font-weight: 700;
-  color: #0f172a;
+  color: #1d1a16;
   line-height: 1.2;
 }
 
 .producto-precio {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #2563eb;
+  color: var(--marca-600);
 }
 
 .existencia {
   font-size: 0.75rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 .existencia.pocas {
@@ -513,7 +513,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 
 .vacio {
   padding: 3rem 1rem;
-  color: #64748b;
+  color: #786f63;
   text-align: center;
 }
 
@@ -527,7 +527,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   padding: 1.5rem;
   border-radius: 24px;
   background: white;
-  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16px 32px rgba(29, 26, 22, 0.08);
 }
 
 .ticket-encabezado {
@@ -539,12 +539,12 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 .ticket-encabezado h2 {
   font-size: 1.4rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .folio {
   font-size: 0.8rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 .btn-enlace {
@@ -573,7 +573,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   gap: 0.6rem;
   padding: 0.6rem 0.7rem;
   border-radius: 14px;
-  background: #f8fafc;
+  background: #faf8f4;
 }
 
 .linea-info {
@@ -585,13 +585,13 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 .linea-nombre {
   font-weight: 700;
   line-height: 1.2;
-  color: #0f172a;
+  color: #1d1a16;
   overflow-wrap: anywhere;
 }
 
 .linea-unitario {
   font-size: 0.75rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 .cantidad {
@@ -605,14 +605,14 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   height: 28px;
   border: none;
   border-radius: 8px;
-  background: #e2e8f0;
+  background: #e7e2d9;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .cantidad button:hover {
-  background: #dbeafe;
+  background: var(--marca-100);
 }
 
 .cantidad span {
@@ -629,7 +629,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 .btn-quitar {
   border: none;
   background: none;
-  color: #94a3b8;
+  color: #a59d90;
   cursor: pointer;
 }
 
@@ -643,7 +643,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   align-items: center;
   gap: 0.4rem;
   padding: 1.5rem 0;
-  color: #64748b;
+  color: #786f63;
 }
 
 .ticket-vacio span {
@@ -656,13 +656,13 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   gap: 0.35rem;
   margin: 0;
   padding-top: 1rem;
-  border-top: 2px dashed #e2e8f0;
+  border-top: 2px dashed #e7e2d9;
 }
 
 .totales div {
   display: flex;
   justify-content: space-between;
-  color: #475569;
+  color: #5c544a;
 }
 
 .totales dd {
@@ -671,7 +671,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 
 .totales .total {
   margin-top: 0.3rem;
-  color: #0f172a;
+  color: #1d1a16;
   font-weight: 800;
 }
 
@@ -697,11 +697,11 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   align-items: center;
   gap: 0.2rem;
   padding: 0.6rem 0.3rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7e2d9;
   border-radius: 12px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #334155;
+  color: #463f37;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
@@ -713,14 +713,14 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 }
 
 .metodo:focus-within {
-  outline: 2px solid #93c5fd;
+  outline: 2px solid var(--marca-300);
   outline-offset: 2px;
 }
 
 .metodo.activo {
-  border-color: #2563eb;
-  background: #eff6ff;
-  color: #1d4ed8;
+  border-color: var(--marca-600);
+  background: var(--marca-50);
+  color: var(--marca-700);
 }
 
 .recibido {
@@ -729,13 +729,13 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   justify-content: space-between;
   gap: 1rem;
   font-weight: 700;
-  color: #334155;
+  color: #463f37;
 }
 
 .recibido input {
   width: 60%;
   padding: 0.6rem 0.8rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7e2d9;
   border-radius: 12px;
   font-size: 1.1rem;
   text-align: right;
@@ -743,7 +743,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 }
 
 .recibido input:focus {
-  border-color: #3b82f6;
+  border-color: var(--marca-500);
 }
 
 .rapidos {
@@ -834,7 +834,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 
 .exito-folio {
   font-size: 0.85rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 .exito-total {
@@ -844,7 +844,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 }
 
 .exito-metodo {
-  color: #475569;
+  color: #5c544a;
 }
 
 .exito-cambio {
@@ -866,7 +866,7 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
 }
 
 .btn-primario {
-  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+  background: linear-gradient(to bottom, var(--marca-500), var(--marca-600));
   color: white;
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
@@ -882,10 +882,10 @@ const textoMetodo = (id: MetodoPago) => METODOS.find((m) => m.id === id)?.texto 
   z-index: 1100;
   padding: 0.9rem 1.3rem;
   border-radius: 14px;
-  background: #0f172a;
+  background: #1d1a16;
   color: white;
   font-weight: 600;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 12px 30px rgba(29, 26, 22, 0.3);
 }
 
 .aviso-enter-active,

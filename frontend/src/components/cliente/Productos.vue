@@ -493,9 +493,9 @@ async function eliminar(producto: Producto) {
   padding: 0.5rem 0.25rem;
   border: 0;
   border-radius: 0.75rem;
-  background: #f8fafc;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-  color: #334155;
+  background: #faf8f4;
+  box-shadow: inset 0 0 0 1px #e7e2d9;
+  color: #463f37;
   font: inherit;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -505,20 +505,20 @@ async function eliminar(producto: Producto) {
 }
 
 .icono-opcion--activa {
-  background: var(--marca-50, #eff6ff);
-  box-shadow: inset 0 0 0 2px var(--marca-600, #2563eb);
-  color: var(--marca-800, #1e40af);
+  background: var(--marca-50, var(--marca-50));
+  box-shadow: inset 0 0 0 2px var(--marca-600, var(--marca-600));
+  color: var(--marca-800, var(--marca-800));
 }
 
 html.oscuro .icono-opcion {
   background: rgb(255 255 255 / 0.04);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
-  color: #e2e8f0;
+  color: #e7e2d9;
 }
 
 html.oscuro .icono-opcion--activa {
   background: rgb(96 165 250 / 0.12);
-  box-shadow: inset 0 0 0 2px var(--marca-400, #60a5fa);
+  box-shadow: inset 0 0 0 2px var(--marca-400, var(--marca-400));
   color: #fff;
 }
 </style>

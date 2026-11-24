@@ -146,7 +146,7 @@ export const AMBIENTES: {
   {
     id: 'vivo',
     titulo: 'Vivo',
-    texto: 'Entorno completo: fondos con tu tono, menú teñido y saludo con más presencia.',
+    texto: 'El menú completo va en tu color y el fondo del panel toma tu tono.',
   },
 ]
 

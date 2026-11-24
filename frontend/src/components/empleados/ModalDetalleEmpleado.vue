@@ -117,11 +117,11 @@ const tienePermiso = (modulo: ModuloId, accion: AccionId) =>
 .nombre {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .puesto {
-  color: #64748b;
+  color: #786f63;
   margin: 0.2rem 0 0.5rem;
 }
 
@@ -143,8 +143,8 @@ const tienePermiso = (modulo: ModuloId, accion: AccionId) =>
 }
 
 .etiqueta.inactivo {
-  background: #f1f5f9;
-  color: #64748b;
+  background: #f3f0ea;
+  color: #786f63;
 }
 
 .datos {
@@ -154,32 +154,32 @@ const tienePermiso = (modulo: ModuloId, accion: AccionId) =>
   padding: 1.1rem;
   margin-bottom: 1.5rem;
   border-radius: 14px;
-  background: #f8fafc;
+  background: #faf8f4;
 }
 
 .datos dt {
   font-size: 0.8rem;
-  color: #64748b;
+  color: #786f63;
   margin-bottom: 0.2rem;
 }
 
 .datos dd {
   margin: 0;
   font-weight: 600;
-  color: #0f172a;
+  color: #1d1a16;
   word-break: break-all;
 }
 
 .seccion-titulo {
   font-size: 1rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 0.8rem;
 }
 
 .tabla-contenedor {
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e2d9;
   border-radius: 14px;
 }
 
@@ -193,12 +193,12 @@ const tienePermiso = (modulo: ModuloId, accion: AccionId) =>
 .tabla-permisos td {
   padding: 0.6rem 0.8rem;
   text-align: center;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f3f0ea;
 }
 
 .tabla-permisos th {
-  background: #f8fafc;
-  color: #64748b;
+  background: #faf8f4;
+  color: #786f63;
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -211,7 +211,7 @@ const tienePermiso = (modulo: ModuloId, accion: AccionId) =>
 
 .tabla-permisos .modulo {
   font-weight: 600;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .tabla-permisos tbody tr:last-child td {
@@ -224,7 +224,7 @@ const tienePermiso = (modulo: ModuloId, accion: AccionId) =>
 }
 
 .no {
-  color: #cbd5e1;
+  color: #d4cdc1;
 }
 
 .btn {
@@ -237,19 +237,19 @@ const tienePermiso = (modulo: ModuloId, accion: AccionId) =>
 }
 
 .btn-primario {
-  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+  background: linear-gradient(to bottom, var(--marca-500), var(--marca-600));
   color: white;
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
 
 .btn-secundario {
   background: white;
-  color: #334155;
-  border: 1.5px solid #e2e8f0;
+  color: #463f37;
+  border: 1.5px solid #e7e2d9;
 }
 
 .btn-secundario:hover {
-  background: #f1f5f9;
+  background: #f3f0ea;
 }
 
 @media (max-width: 600px) {

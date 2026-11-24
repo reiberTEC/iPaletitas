@@ -347,14 +347,14 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 0.625rem;
   background: transparent;
-  color: #64748b;
+  color: #786f63;
   cursor: pointer;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tutorial-cerrar:hover {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #f3f0ea;
+    color: #1d1a16;
   }
 }
 
@@ -372,7 +372,7 @@ onBeforeUnmount(() => {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: #d4cdc1;
   transition:
     width 240ms var(--ease-out),
     background-color 240ms ease;
@@ -399,7 +399,7 @@ onBeforeUnmount(() => {
   padding: 0 0.25rem;
   border: 0;
   background: none;
-  color: #64748b;
+  color: #786f63;
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
@@ -408,7 +408,7 @@ onBeforeUnmount(() => {
 
 @media (hover: hover) and (pointer: fine) {
   .tutorial-saltar:hover {
-    color: #0f172a;
+    color: #1d1a16;
     text-decoration: underline;
   }
 }
@@ -417,22 +417,22 @@ onBeforeUnmount(() => {
 
 html.oscuro .tutorial-cerrar,
 html.oscuro .tutorial-saltar {
-  color: #94a3b8;
+  color: #a59d90;
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.oscuro .tutorial-cerrar:hover {
     background: rgb(255 255 255 / 0.08);
-    color: #f1f5f9;
+    color: #f3f0ea;
   }
 
   html.oscuro .tutorial-saltar:hover {
-    color: #f1f5f9;
+    color: #f3f0ea;
   }
 }
 
 html.oscuro .tutorial-puntos span {
-  background: #334155;
+  background: #463f37;
 }
 
 html.oscuro .tutorial-puntos .hecho {

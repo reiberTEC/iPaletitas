@@ -43,7 +43,7 @@ const datos = computed<ChartData<'bar'>>(() => {
 
 const opciones = computed<ChartOptions<'bar'>>(() => {
   const oscuro = tema.value === 'oscuro'
-  const texto = oscuro ? '#8a97ab' : '#64748b'
+  const texto = oscuro ? '#9a9183' : '#786f63'
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches
   return {
     responsive: true,
@@ -73,7 +73,7 @@ const opciones = computed<ChartOptions<'bar'>>(() => {
         beginAtZero: true,
         grace: '10%',
         border: { display: false },
-        grid: { color: oscuro ? '#131b2b' : '#f1f5f9' },
+        grid: { color: oscuro ? '#27231e' : '#ece7de' },
         ticks: { color: texto, maxTicksLimit: 5, callback: (valor) => precio(Number(valor)) },
       },
     },

@@ -89,7 +89,7 @@ function guardar(plan: Plan) {
             <strong>{{ dinero(p.mrr) }}</strong>
           </div>
           <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
-            <div class="h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" :style="{ width: `${(p.mrr / mrrTotal) * 100}%` }" />
+            <div class="h-full rounded-full bg-blue-600" :style="{ width: `${(p.mrr / mrrTotal) * 100}%` }" />
           </div>
         </div>
 

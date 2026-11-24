@@ -117,7 +117,7 @@ function ir(seccion: SeccionAdmin) {
     </aside>
 
     <div class="lg:pl-72">
-      <header class="sticky top-0 z-30 flex h-[4.5rem] items-center gap-4 border-b border-slate-200 bg-white/85 px-5 backdrop-blur-xl sm:px-8">
+      <header class="sticky top-0 z-30 flex h-[4.5rem] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 sm:px-8">
         <button
           type="button"
           class="grid size-10 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-slate-600 hover:bg-slate-100 lg:hidden"

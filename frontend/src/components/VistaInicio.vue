@@ -191,19 +191,19 @@ const anioActual = new Date().getFullYear()
 .bienvenida {
   font-size: clamp(2rem, 3.4vw, 3.2rem);
   font-weight: 900;
-  color: #0f172a;
+  color: #1d1a16;
   letter-spacing: -1px;
   margin-bottom: 0.5rem;
 }
 
 .eslogan {
   font-size: 1rem;
-  color: #334155;
+  color: #463f37;
   font-weight: 300;
 }
 
 .eslogan .opcional {
-  color: #64748b;
+  color: #786f63;
 }
 
 /* Tarjeta principal */
@@ -212,13 +212,13 @@ const anioActual = new Date().getFullYear()
   border-radius: 24px;
   padding: 2rem 2.2rem 2.2rem;
   margin-bottom: 2.5rem;
-  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 40px rgba(29, 26, 22, 0.08);
 }
 
 .tarjeta-titulo {
   font-size: 1.8rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 1.5rem;
 }
 
@@ -238,7 +238,7 @@ const anioActual = new Date().getFullYear()
   align-self: stretch;
   font-size: 1.45rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 0.3rem;
 }
 
@@ -248,7 +248,7 @@ const anioActual = new Date().getFullYear()
 
 .columna-subtitulo {
   align-self: stretch;
-  color: #1e293b;
+  color: #2f2a24;
   font-size: 0.95rem;
 }
 
@@ -283,14 +283,14 @@ const anioActual = new Date().getFullYear()
   position: relative;
   width: 100%;
   height: 150px;
-  border-bottom: 1px solid #e2e8f0;
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 37px, #f1f5f9 37px, #f1f5f9 38px);
+  border-bottom: 1px solid #e7e2d9;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 37px, #f3f0ea 37px, #f3f0ea 38px);
 }
 
 .grafica-pie {
   margin-top: 0.6rem;
   font-size: 0.85rem;
-  color: #1e293b;
+  color: #2f2a24;
   text-align: center;
 }
 
@@ -304,7 +304,7 @@ const anioActual = new Date().getFullYear()
 
 .paleta-dia {
   font-size: 0.95rem;
-  color: #1e293b;
+  color: #2f2a24;
   margin-bottom: 1.2rem;
 }
 
@@ -335,12 +335,12 @@ const anioActual = new Date().getFullYear()
   border-radius: 10px;
   border-left: 4px solid;
   font-size: 0.85rem;
-  color: #334155;
+  color: #463f37;
 }
 
 .alerta strong {
   font-size: 0.95rem;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .alerta.peligro { background: #fde8e8; border-color: #f87171; }
@@ -357,7 +357,7 @@ const anioActual = new Date().getFullYear()
   margin-top: auto;
   padding: 0.75rem 1.8rem;
   border-radius: 30px;
-  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+  background: linear-gradient(to bottom, var(--marca-500), var(--marca-600));
   color: white;
   font-weight: 600;
   font-size: 0.95rem;
@@ -378,7 +378,7 @@ const anioActual = new Date().getFullYear()
   border-top: 1px solid #dbe3ef;
   text-align: center;
   font-size: 0.9rem;
-  color: #334155;
+  color: #463f37;
 }
 
 .pali-saludando {

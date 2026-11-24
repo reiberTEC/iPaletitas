@@ -93,7 +93,7 @@ const Lucide = computed(() => LUCIDE[id.value] ?? Package)
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  color: var(--marca-600, #2563eb);
+  color: var(--marca-600, var(--marca-600));
   transform-origin: center bottom;
 }
 

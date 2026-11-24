@@ -171,7 +171,7 @@ input {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1.25rem 1rem;
-  background: #f5f6f8;
+  background: #f5f2ec;
 }
 
 .chat-mensaje {
@@ -199,7 +199,7 @@ input {
 .chat-burbuja-bot {
   border-bottom-left-radius: 0.375rem;
   background: #fff;
-  color: #334155;
+  color: #463f37;
 }
 
 .chat-acciones {
@@ -268,10 +268,10 @@ input {
   min-width: 0;
   min-height: 2.75rem;
   padding: 0.625rem 0.875rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7e2d9;
   border-radius: 0.75rem;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #faf8f4;
+  color: #1d1a16;
   font-size: 1rem;
   transition: border-color 150ms var(--ease-out);
 }
@@ -332,7 +332,7 @@ input {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #94a3b8;
+  background: #a59d90;
   animation: rebote 1s ease-in-out infinite;
 }
 

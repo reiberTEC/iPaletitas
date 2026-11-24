@@ -71,8 +71,8 @@ onBeforeUnmount(() => {
   border-radius: 1.25rem;
   background: #fff;
   box-shadow:
-    0 24px 48px -16px rgb(15 23 42 / 0.35),
-    0 0 0 1px rgb(15 23 42 / 0.06);
+    0 24px 48px -16px rgb(29 26 22 / 0.35),
+    0 0 0 1px rgb(29 26 22 / 0.06);
   transform-origin: top right;
 }
 
@@ -115,9 +115,9 @@ onBeforeUnmount(() => {
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   border: 0;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e2d9;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   font: inherit;
   cursor: pointer;
   transition: background-color 150ms var(--ease-out);
@@ -146,18 +146,18 @@ html.oscuro .ayuda {
 }
 
 html.oscuro .ayuda-recorrido {
-  border-bottom-color: #263042;
-  background: #131a26;
-  color: #f1f5f9;
+  border-bottom-color: #38322b;
+  background: #1e1b17;
+  color: #f3f0ea;
 }
 
 html.oscuro .ayuda-recorrido .text-slate-500 {
-  color: #94a3b8;
+  color: #a59d90;
 }
 
 @media (hover: hover) and (pointer: fine) {
   html.oscuro .ayuda-recorrido:hover {
-    background: #182132;
+    background: #27231e;
   }
 }
 </style>

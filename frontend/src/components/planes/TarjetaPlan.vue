@@ -84,8 +84,8 @@ const extras = computed(() =>
 .plan {
   --tinta-plan: color-mix(in oklab, var(--acento) 62%, #000);
   --papel: #fff;
-  --tinta: #0f172a;
-  --tinta-suave: #1e293b;
+  --tinta: #1d1a16;
+  --tinta-suave: #2f2a24;
   display: flex;
   min-width: 0;
 }
@@ -367,9 +367,9 @@ const extras = computed(() =>
 }
 
 html.oscuro .plan:not(.destacado) {
-  --papel: #131a26;
-  --tinta: #f8fafc;
-  --tinta-suave: #e2e8f0;
+  --papel: #1e1b17;
+  --tinta: #faf8f4;
+  --tinta-suave: #e7e2d9;
   --tinta-plan: color-mix(in oklab, var(--acento) 72%, #fff);
 }
 
@@ -378,6 +378,6 @@ html.oscuro .plan:not(.destacado) .ahorro {
 }
 
 html.oscuro .plan:not(.destacado) .plan-boton:disabled {
-  background: color-mix(in oklab, var(--acento) 22%, #131a26);
+  background: color-mix(in oklab, var(--acento) 22%, #1e1b17);
 }
 </style>

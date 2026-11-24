@@ -196,7 +196,7 @@ function limpiar() {
           </thead>
           <tbody>
             <tr v-for="venta in lista" :key="venta.id">
-              <td class="font-bold text-slate-900">#{{ venta.folio }}</td>
+              <td class="ip-folio whitespace-nowrap">Nº {{ venta.folio }}</td>
               <td class="whitespace-nowrap">{{ fechaYHora(venta.fecha) }}</td>
               <td>{{ venta.cajero }}</td>
               <td>

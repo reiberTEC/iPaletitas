@@ -60,7 +60,7 @@ defineEmits(['irHome'])
   border: 0;
   border-radius: 0.875rem;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   font: inherit;
   font-size: 1.25rem;
   font-weight: 800;

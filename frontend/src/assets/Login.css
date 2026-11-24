@@ -4,8 +4,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  background: #f5f6f8;
-  color: #0f172a;
+  background: #f5f2ec;
+  color: #1d1a16;
 }
 
 .login-container .right-panel {
@@ -22,8 +22,9 @@
 
 .login-container .title {
   margin: 0;
-  color: #0f172a;
+  color: #1d1a16;
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: clamp(1.9rem, 4vw, 2.5rem);
   font-weight: 800;
   line-height: 1.05;
@@ -33,7 +34,7 @@
 
 .login-container .subtitle {
   margin: 0.75rem 0 2rem;
-  color: #475569;
+  color: #5c544a;
   font-size: 1.0625rem;
   line-height: 1.5;
   text-wrap: pretty;
@@ -52,7 +53,7 @@
 }
 
 .login-container .input-group label {
-  color: #334155;
+  color: #463f37;
   font-size: 1rem;
   font-weight: 600;
 }
@@ -61,10 +62,10 @@
   width: 100%;
   min-height: 3rem;
   padding: 0.75rem 1rem;
-  border: 1.5px solid #d9dee6;
+  border: 1.5px solid #ddd7cc;
   border-radius: 0.625rem;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   font: inherit;
   font-size: 1rem;
   transition:
@@ -73,7 +74,7 @@
 }
 
 .login-container input::placeholder {
-  color: #7b8798;
+  color: #8a8275;
 }
 
 .login-container input:not([type='checkbox']):focus {
@@ -86,7 +87,7 @@
 .login-container input:not([type='checkbox']):-webkit-autofill,
 .login-container input:not([type='checkbox']):-webkit-autofill:hover,
 .login-container input:not([type='checkbox']):-webkit-autofill:focus {
-  -webkit-text-fill-color: #0f172a;
+  -webkit-text-fill-color: #1d1a16;
   box-shadow: 0 0 0 1000px #fff inset;
   transition: background-color 99999s ease-in-out 0s;
 }
@@ -112,7 +113,7 @@
   border: 0;
   border-radius: 0.5rem;
   background: none;
-  color: #64748b;
+  color: #786f63;
   cursor: pointer;
 }
 
@@ -163,7 +164,7 @@
 
 .login-container .link-register {
   margin: 0;
-  color: #475569;
+  color: #5c544a;
 }
 
 /* Entrada única del formulario: sube poco y rápido, sin rebote */
@@ -184,7 +185,7 @@
   }
 
   .login-container .btn-eye:hover {
-    color: #0f172a;
+    color: #1d1a16;
   }
 
   .login-container .link-forgot:hover,

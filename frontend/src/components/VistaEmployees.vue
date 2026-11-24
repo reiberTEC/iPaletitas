@@ -280,13 +280,13 @@ const confirmarEliminacion = () => {
 .titulo {
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 900;
-  color: #0f172a;
+  color: #1d1a16;
   letter-spacing: -1px;
   margin-bottom: 0.4rem;
 }
 
 .subtitulo {
-  color: #475569;
+  color: #5c544a;
 }
 
 /* Tarjetas KPI */
@@ -306,7 +306,7 @@ const confirmarEliminacion = () => {
 }
 
 .kpi-card.blue-card {
-  background: #2563eb;
+  background: var(--marca-600);
   box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
 }
 
@@ -320,7 +320,7 @@ const confirmarEliminacion = () => {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #eff6ff;
+  background: var(--marca-50);
   font-size: 1.1rem;
 }
 
@@ -330,25 +330,25 @@ const confirmarEliminacion = () => {
 
 .kpi-titulo {
   font-size: 0.9rem;
-  color: #64748b;
+  color: #786f63;
   margin-bottom: 0.5rem;
 }
 
 .kpi-valor {
   font-size: 2.2rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 0.4rem;
 }
 
 .kpi-detalle {
   font-size: 0.78rem;
-  color: #64748b;
+  color: #786f63;
 }
 
-.blue-card .kpi-titulo { color: #dbeafe; }
+.blue-card .kpi-titulo { color: var(--marca-100); }
 .blue-card .kpi-valor { color: white; }
-.blue-card .kpi-detalle { color: #bfdbfe; }
+.blue-card .kpi-detalle { color: var(--marca-200); }
 
 /* Tabla */
 .panel-tabla {
@@ -369,11 +369,11 @@ const confirmarEliminacion = () => {
 .buscador,
 .selector {
   padding: 0.7rem 1rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7e2d9;
   border-radius: 12px;
   background: white;
   font-size: 0.95rem;
-  color: #0f172a;
+  color: #1d1a16;
   outline: none;
 }
 
@@ -384,7 +384,7 @@ const confirmarEliminacion = () => {
 
 .buscador:focus,
 .selector:focus {
-  border-color: #3b82f6;
+  border-color: var(--marca-500);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
@@ -403,17 +403,17 @@ const confirmarEliminacion = () => {
   text-align: left;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #64748b;
+  color: #786f63;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 2px solid #f1f5f9;
+  border-bottom: 2px solid #f3f0ea;
 }
 
 .tabla td {
   padding: 0.9rem 1rem;
   font-size: 0.92rem;
-  color: #334155;
-  border-bottom: 1px solid #f1f5f9;
+  color: #463f37;
+  border-bottom: 1px solid #f3f0ea;
 }
 
 .tabla tbody tr {
@@ -421,7 +421,7 @@ const confirmarEliminacion = () => {
 }
 
 .tabla tbody tr:hover {
-  background: #f8fafc;
+  background: #faf8f4;
 }
 
 .celda-empleado {
@@ -432,11 +432,11 @@ const confirmarEliminacion = () => {
 
 .celda-empleado strong {
   display: block;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .celda-empleado small {
-  color: #64748b;
+  color: #786f63;
   font-size: 0.8rem;
 }
 
@@ -468,27 +468,27 @@ const confirmarEliminacion = () => {
 }
 
 .etiqueta.inactivo {
-  background: #f1f5f9;
-  color: #64748b;
+  background: #f3f0ea;
+  color: #786f63;
 }
 
 .permisos-barra {
   width: 90px;
   height: 6px;
   border-radius: 3px;
-  background: #e2e8f0;
+  background: #e7e2d9;
   overflow: hidden;
 }
 
 .permisos-relleno {
   height: 100%;
   border-radius: 3px;
-  background: linear-gradient(90deg, #3b82f6, #10b981);
+  background: linear-gradient(90deg, var(--marca-500), #10b981);
 }
 
 .permisos-texto {
   font-size: 0.75rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 .fecha {
@@ -513,14 +513,14 @@ const confirmarEliminacion = () => {
   height: 36px;
   border: none;
   border-radius: 10px;
-  background: #f1f5f9;
+  background: #f3f0ea;
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.15s, transform 0.15s;
 }
 
 .btn-icono:hover {
-  background: #dbeafe;
+  background: var(--marca-100);
   transform: translateY(-1px);
 }
 
@@ -534,7 +534,7 @@ const confirmarEliminacion = () => {
   align-items: center;
   gap: 0.8rem;
   padding: 3rem 1rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 /* Botones */
@@ -549,7 +549,7 @@ const confirmarEliminacion = () => {
 }
 
 .btn-primario {
-  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+  background: linear-gradient(to bottom, var(--marca-500), var(--marca-600));
   color: white;
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
@@ -560,12 +560,12 @@ const confirmarEliminacion = () => {
 
 .btn-secundario {
   background: white;
-  color: #334155;
-  border: 1.5px solid #e2e8f0;
+  color: #463f37;
+  border: 1.5px solid #e7e2d9;
 }
 
 .btn-secundario:hover {
-  background: #f1f5f9;
+  background: #f3f0ea;
 }
 
 .btn-peligro {
@@ -581,13 +581,13 @@ const confirmarEliminacion = () => {
 .btn-enlace {
   border: none;
   background: none;
-  color: #2563eb;
+  color: var(--marca-600);
   font-weight: 600;
   cursor: pointer;
 }
 
 .confirmacion {
-  color: #334155;
+  color: #463f37;
   line-height: 1.6;
 }
 
@@ -599,10 +599,10 @@ const confirmarEliminacion = () => {
   z-index: 1100;
   padding: 0.9rem 1.3rem;
   border-radius: 14px;
-  background: #0f172a;
+  background: #1d1a16;
   color: white;
   font-weight: 600;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 12px 30px rgba(29, 26, 22, 0.3);
 }
 
 .aviso-enter-active,

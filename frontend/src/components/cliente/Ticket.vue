@@ -29,7 +29,7 @@ const imprimir = () => window.print()
       <div class="my-4 border-t border-dashed border-slate-300" />
 
       <div class="space-y-1">
-        <p class="flex justify-between"><span>Folio</span><span class="font-bold">#{{ venta.folio }}</span></p>
+        <p class="flex justify-between"><span>Folio</span><span class="ip-folio">Nº {{ venta.folio }}</span></p>
         <p class="flex justify-between"><span>Fecha</span><span>{{ fechaYHora(venta.fecha) }}</span></p>
         <p class="flex justify-between"><span>Atendió</span><span>{{ venta.cajero }}</span></p>
         <template v-if="venta.anticipo">

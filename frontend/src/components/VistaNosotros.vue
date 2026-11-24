@@ -144,7 +144,7 @@ const redes = [
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 0.85rem;
-  color: #bfdbfe;
+  color: var(--marca-200);
   margin-bottom: 0.5rem;
 }
 
@@ -159,7 +159,7 @@ const redes = [
   font-size: 1.15rem;
   line-height: 1.7;
   max-width: 760px;
-  color: #eff6ff;
+  color: var(--marca-50);
 }
 
 .grid-3,
@@ -180,7 +180,7 @@ const redes = [
   background: white;
   border-radius: 20px;
   padding: 2rem;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 25px rgba(29, 26, 22, 0.06);
 }
 
 .tarjeta-icono {
@@ -190,7 +190,7 @@ const redes = [
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: #eff6ff;
+  background: var(--marca-50);
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
@@ -198,12 +198,12 @@ const redes = [
 .tarjeta-titulo {
   font-size: 1.4rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 0.7rem;
 }
 
 .tarjeta-texto {
-  color: #475569;
+  color: #5c544a;
   line-height: 1.65;
 }
 
@@ -218,7 +218,7 @@ const redes = [
 .lista-plus li {
   position: relative;
   padding-left: 1.8rem;
-  color: #475569;
+  color: #5c544a;
   line-height: 1.6;
 }
 
@@ -226,7 +226,7 @@ const redes = [
   content: '✓';
   position: absolute;
   left: 0;
-  color: #2563eb;
+  color: var(--marca-600);
   font-weight: 800;
 }
 
@@ -235,18 +235,18 @@ const redes = [
   background: white;
   border-radius: 20px;
   padding: 2.5rem 2rem;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 25px rgba(29, 26, 22, 0.06);
 }
 
 .redes-titulo {
   font-size: 1.6rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 0.4rem;
 }
 
 .redes-texto {
-  color: #64748b;
+  color: #786f63;
   margin-bottom: 1.5rem;
 }
 
@@ -276,12 +276,12 @@ const redes = [
 
 .btn-red:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 8px 18px rgba(29, 26, 22, 0.18);
 }
 
 .facebook { background: #1877f2; }
 .instagram { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
-.tiktok { background: #111827; }
+.tiktok { background: #1d1a16; }
 .whatsapp { background: #22c55e; }
 
 @media (max-width: 700px) {

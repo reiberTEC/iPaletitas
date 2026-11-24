@@ -125,6 +125,10 @@ const descripcionSesion = computed(() =>
     : `${usuarioActual.value?.puesto ?? ''} · ${usuarioActual.value?.rol ?? ''}`,
 )
 
+const hoy = new Date()
+const diaSemana = hoy.toLocaleDateString('es-MX', { weekday: 'long' })
+const mes = hoy.toLocaleDateString('es-MX', { month: 'long' })
+const fechaLarga = hoy.toLocaleDateString('es-MX', { dateStyle: 'full' })
 const activa = ref<Seccion>(avisoEnlace.value ? 'usuarios' : 'inicio')
 const menuAbierto = ref(false)
 
@@ -334,35 +338,38 @@ onBeforeUnmount(() => {
 <template>
   <div class="panel min-h-dvh w-full font-sans text-slate-900">
     <Transition name="velo">
-      <div v-if="menuAbierto && !menuFijo" class="fixed inset-0 z-40 bg-slate-950/45" @click="menuAbierto = false" />
+      <div v-if="menuAbierto && !menuFijo" class="velo fixed inset-0 z-40" @click="menuAbierto = false" />
     </Transition>
 
     <aside
-      :class="['riel fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r', { abierto: menuVisible }]"
+      :class="['riel fixed inset-y-0 left-0 z-50 flex w-72 flex-col', { abierto: menuVisible }]"
       :aria-hidden="!menuVisible"
       :inert="!menuVisible"
     >
-      <div class="flex items-center gap-3 px-5 pt-5 pb-3">
-        <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-blue-600 text-sm font-bold text-white">
+      <div class="flex items-center gap-3 px-5 pt-5 pb-4">
+        <span class="logo grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg text-sm font-bold text-white">
           <img
             v-if="estado.marca?.logo"
             :src="estado.marca.logo"
             alt=""
-            :class="['size-full object-contain p-1', !logoEsClaro(estado.marca.logo) && 'bg-[#fff] ring-1 ring-slate-200 ring-inset']"
+            :class="['size-full object-contain p-1', !logoEsClaro(estado.marca.logo) && 'bg-[#fff]']"
           />
           <template v-else>{{ iniciales(estado.licencia?.negocio ?? 'N') }}</template>
         </span>
         <div class="min-w-0 flex-1">
-          <p class="line-clamp-2 leading-tight font-bold [overflow-wrap:anywhere]" :title="estado.licencia?.negocio">
+          <p
+            class="negocio font-display line-clamp-2 text-[1.0625rem] leading-[1.1] font-bold [overflow-wrap:anywhere]"
+            :title="estado.licencia?.negocio"
+          >
             {{ estado.licencia?.negocio }}
           </p>
-          <p class="truncate text-xs text-slate-500">{{ estado.licencia?.giro }}</p>
+          <p class="riel-tenue mt-0.5 truncate text-xs">{{ estado.licencia?.giro }}</p>
         </div>
         <button
           v-if="!menuFijo"
           ref="botonCerrar"
           type="button"
-          class="ip-boton grid size-9 shrink-0 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-slate-500 hover:bg-slate-100"
+          class="riel-icono ip-boton grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-transparent"
           aria-label="Cerrar menú"
           @click="menuAbierto = false"
         >
@@ -374,7 +381,7 @@ onBeforeUnmount(() => {
         <span class="sr-only">Sucursal activa</span>
         <Store class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
         <select
-          class="ip-input ip-input-icono min-h-10 cursor-pointer py-2 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+          class="sucursal ip-input ip-input-icono min-h-10 cursor-pointer py-2 text-sm disabled:cursor-not-allowed disabled:opacity-70"
           :value="sucursalActiva?.id"
           :disabled="sucursalFija"
           :title="sucursalFija ? 'Solo un administrador puede cambiar de sucursal' : undefined"
@@ -401,7 +408,7 @@ onBeforeUnmount(() => {
 
       <nav
         ref="linea"
-        class="linea relative flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-4"
+        class="linea relative flex-1 overflow-y-auto overscroll-contain px-4 pt-1 pb-4"
         aria-label="Secciones del sistema"
         data-tour="menu"
       >
@@ -411,7 +418,7 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         />
         <div v-for="grupo in gruposVisibles" :key="grupo.titulo" class="tramo">
-          <p class="pt-5 pb-1.5 pl-12 text-xs font-semibold text-slate-500">{{ grupo.titulo }}</p>
+          <p class="riel-tenue px-3 pt-5 pb-1.5 text-xs font-semibold">{{ grupo.titulo }}</p>
           <button
             v-for="pestana in grupo.pestanas"
             :key="pestana.id"
@@ -422,9 +429,7 @@ onBeforeUnmount(() => {
             :data-tour="`estacion-${pestana.id}`"
             @click="ir(pestana.id)"
           >
-            <span class="parada" data-parada>
-              <component :is="pestana.icono" class="size-4" />
-            </span>
+            <component :is="pestana.icono" class="icono size-[1.125rem] shrink-0" aria-hidden="true" />
             <span class="truncate">{{ pestana.etiqueta }}</span>
             <span
               v-if="pestana.id === 'productos' && alertasStock"
@@ -450,33 +455,35 @@ onBeforeUnmount(() => {
         </div>
       </nav>
 
-      <div class="border-t border-slate-100 px-5 py-4">
-        <div class="flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="truncate text-sm font-bold">Plan {{ planActual?.nombre }}</p>
-            <template v-if="plazoDeCobro">
-              <p class="text-xs font-semibold text-orange-700">Pago pendiente</p>
-              <p class="text-xs text-orange-700 tabular-nums">{{ plural(plazoDeCobro.dias, 'día', 'días') }} para pagar</p>
-            </template>
-            <template v-else>
-              <p class="text-xs text-slate-500 tabular-nums">{{ enPrueba ? 'Prueba gratis' : semanaGratis ? 'Semana gratis' : 'Suscripción activa' }}</p>
-              <p class="text-xs text-slate-500 tabular-nums">
-                {{ plural(diasRestantes, 'día', 'días') }}
-                {{ enPrueba ? (diasRestantes === 1 ? 'restante' : 'restantes') : 'para renovar' }}
-              </p>
-            </template>
+      <div class="px-4 pb-4">
+        <div class="plan rounded-lg px-4 py-3.5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold">Plan {{ planActual?.nombre }}</p>
+              <template v-if="plazoDeCobro">
+                <p class="text-xs font-semibold text-orange-700">Pago pendiente</p>
+                <p class="text-xs text-orange-700 tabular-nums">{{ plural(plazoDeCobro.dias, 'día', 'días') }} para pagar</p>
+              </template>
+              <template v-else>
+                <p class="riel-tenue text-xs tabular-nums">
+                  {{ enPrueba ? 'Prueba gratis' : semanaGratis ? 'Semana gratis' : 'Suscripción activa' }} ·
+                  {{ plural(diasRestantes, 'día', 'días') }}
+                  {{ enPrueba ? (diasRestantes === 1 ? 'restante' : 'restantes') : 'para renovar' }}
+                </p>
+              </template>
+            </div>
+            <UiButton v-if="puede('licencia.editar')" variant="outline" size="sm" @click="ir('suscripciones')">
+              Mejorar
+            </UiButton>
           </div>
-          <UiButton v-if="puede('licencia.editar')" variant="outline" size="sm" @click="ir('suscripciones')">
-            Mejorar
-          </UiButton>
+          <div v-if="enPrueba && !plazoDeCobro" class="barra mt-3 h-1 overflow-hidden rounded-full">
+            <div
+              class="h-full rounded-full bg-blue-600"
+              :style="{ width: `${Math.min(100, (diasRestantes / DIAS_PRUEBA) * 100)}%` }"
+            />
+          </div>
         </div>
-        <div v-if="enPrueba && !plazoDeCobro" class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
-          <div
-            class="h-full rounded-full bg-blue-600"
-            :style="{ width: `${Math.min(100, (diasRestantes / DIAS_PRUEBA) * 100)}%` }"
-          />
-        </div>
-        <p class="mt-4 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+        <p class="riel-tenue mt-3 flex items-center gap-1.5 px-1 text-xs font-semibold">
           <PaletaIcon variant="blue" :size="16" />
           Con la tecnología de iPaletitas
         </p>
@@ -484,12 +491,12 @@ onBeforeUnmount(() => {
     </aside>
 
     <div class="lg:pl-72">
-      <header class="encabezado sticky top-0 z-30 border-b border-slate-200/80">
+      <header class="encabezado sticky top-0 z-30">
         <div class="flex h-16 items-center gap-3 px-4 sm:gap-4 sm:px-8">
           <button
             v-if="!menuFijo"
             type="button"
-            class="ip-boton relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-0 bg-transparent text-slate-600 hover:bg-slate-100"
+            class="ip-boton relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-slate-700 hover:bg-slate-100"
             :aria-label="alertasStock ? `Abrir menú (${alertasStock} avisos de inventario)` : 'Abrir menú'"
             ref="botonMenu"
             :aria-expanded="menuAbierto"
@@ -498,20 +505,20 @@ onBeforeUnmount(() => {
             <Menu class="size-5" />
             <span
               v-if="alertasStock"
-              :class="[
-                'absolute top-1.5 right-1.5 size-2.5 rounded-full ring-2 ring-white',
-                agotados.length ? 'bg-rose-500' : 'bg-orange-500',
-              ]"
+              :class="['punto absolute top-1.5 right-1.5 size-2.5 rounded-full', agotados.length ? 'bg-rose-500' : 'bg-orange-500']"
               aria-hidden="true"
             />
           </button>
 
-          <span class="hidden shrink-0 sm:block" aria-hidden="true">
-            <span class="ip-picto size-9">
-              <component :is="actual.icono" class="size-[1.15rem]" />
+          <div class="almanaque hidden shrink-0 sm:flex" :title="fechaLarga">
+            <span class="ip-cifra dia">{{ hoy.getDate() }}</span>
+            <span class="flex flex-col justify-center leading-none">
+              <span :class="['semana', { domingo: hoy.getDay() === 0 }]">{{ diaSemana }}</span>
+              <span class="mes">{{ mes }}</span>
             </span>
-          </span>
-          <h2 class="font-display min-w-0 flex-1 truncate text-base font-semibold sm:text-lg">{{ actual.etiqueta }}</h2>
+          </div>
+
+          <h2 class="font-display min-w-0 flex-1 truncate text-lg font-bold sm:text-xl">{{ actual.etiqueta }}</h2>
 
           <button
             v-if="puedeVender && activa !== 'venta' && !menuFijo"
@@ -524,13 +531,13 @@ onBeforeUnmount(() => {
             <span class="hidden md:inline">Punto de venta</span>
           </button>
 
-          <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1 sm:gap-2">
             <button
               ref="botonAyuda"
               type="button"
               :class="[
-                'ip-boton grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border-0 text-slate-600 hover:bg-slate-100',
-                ayudaAbierta ? 'bg-slate-100' : 'bg-transparent',
+                'ip-boton grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg border-0 text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                ayudaAbierta ? 'bg-slate-100 text-slate-900' : 'bg-transparent',
               ]"
               aria-label="Ayuda"
               title="Ayuda"
@@ -542,12 +549,14 @@ onBeforeUnmount(() => {
               <CircleQuestionMark class="size-5" />
             </button>
             <TemaToggle />
-            <span class="hidden size-9 place-items-center rounded-full bg-slate-900 text-xs font-bold text-white sm:grid">
-              {{ iniciales(estado.sesion?.nombre ?? 'A') }}
-            </span>
-            <div class="hidden leading-tight md:block">
-              <p class="text-sm font-bold">{{ estado.sesion?.nombre }}</p>
-              <p class="text-xs text-slate-500">{{ descripcionSesion }}</p>
+            <div class="sesion ml-1 hidden items-center gap-2.5 sm:flex">
+              <span class="grid size-9 place-items-center rounded-full bg-slate-900 text-xs font-bold text-white">
+                {{ iniciales(estado.sesion?.nombre ?? 'A') }}
+              </span>
+              <div class="hidden leading-tight md:block">
+                <p class="text-sm font-bold">{{ estado.sesion?.nombre }}</p>
+                <p class="text-xs text-slate-500">{{ descripcionSesion }}</p>
+              </div>
             </div>
             <UiButton variant="ghost" size="sm" @click="emit('salir')">
               <LogOut class="size-4" />
@@ -559,7 +568,7 @@ onBeforeUnmount(() => {
 
       <main class="contenido mx-auto w-full max-w-7xl px-4 py-7 sm:px-8 lg:py-10">
         <AvisoCobro />
-        <Transition name="seccion" mode="out-in">
+        <Transition name="hoja" mode="out-in">
           <component :is="actual.vista" :key="actual.id" @ir="ir" @cambiarPlan="ir('suscripciones')" />
         </Transition>
       </main>
@@ -581,22 +590,12 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .panel {
-  background-color: var(--panel-fondo, #f8fafc);
-  transition: background-color 420ms var(--ease-out);
+  background-color: var(--panel-fondo);
+  transition: background-color 320ms var(--ease-out);
 }
 
-:global(html[data-ambiente='vivo']) .panel {
-  background-image:
-    radial-gradient(
-      920px 440px at 100% -8%,
-      color-mix(in oklab, var(--marca-200) 58%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      720px 400px at -8% 28%,
-      color-mix(in oklab, var(--marca-100) 75%, transparent),
-      transparent 68%
-    );
+.velo {
+  background: rgb(29 26 22 / 0.45);
 }
 
 /* ---------- Cajón (celular y tableta) y riel fijo (escritorio) ---------- */
@@ -604,17 +603,16 @@ onBeforeUnmount(() => {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   transform: translateX(-100%);
-  background: var(--riel-fondo, #fff);
-  border-color: var(--riel-borde, #e2e8f0);
+  background: var(--riel-fondo);
+  color: var(--tinta);
   transition:
     transform 280ms var(--ease-drawer),
-    background-color 420ms var(--ease-out),
-    border-color 420ms var(--ease-out);
+    background-color 320ms var(--ease-out);
 }
 
 .riel.abierto {
   transform: translateX(0);
-  box-shadow: 0 24px 48px -12px rgb(15 23 42 / 0.25);
+  box-shadow: 0 24px 48px -12px rgb(29 26 22 / 0.3);
 }
 
 @media (min-width: 1024px) {
@@ -622,13 +620,13 @@ onBeforeUnmount(() => {
   .riel.abierto {
     transform: none;
     box-shadow: none;
-    transition: none;
+    transition: background-color 320ms var(--ease-out);
   }
 }
 
 .velo-enter-active,
 .velo-leave-active {
-  transition: opacity 280ms var(--ease-out);
+  transition: opacity 240ms var(--ease-out);
 }
 
 .velo-enter-from,
@@ -636,41 +634,82 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
+.logo {
+  background: var(--marca-600);
+}
+
+.riel-tenue {
+  color: var(--tinta-3);
+}
+
+.riel-icono {
+  color: var(--tinta-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .riel-icono:hover {
+    background: var(--papel-2);
+    color: var(--tinta);
+  }
+}
+
+.plan {
+  background: var(--papel);
+}
+
+.barra {
+  background: var(--linea);
+}
+
+/* ---------- Encabezado: papel liso con el almanaque del día ---------- */
 .encabezado {
   padding-top: env(safe-area-inset-top);
-  background: color-mix(in oklab, var(--encabezado-fondo, #fff) 88%, transparent);
-  backdrop-filter: blur(10px);
-  transition: background-color 420ms var(--ease-out);
+  background: var(--encabezado-fondo);
+  box-shadow: 0 1px 0 var(--linea);
+  transition: background-color 320ms var(--ease-out);
+}
+
+.punto {
+  box-shadow: 0 0 0 2px var(--encabezado-fondo);
+}
+
+.almanaque {
+  align-items: center;
+  gap: 0.45rem;
+  padding-right: 1rem;
+  box-shadow: 1px 0 0 var(--linea);
+}
+
+.almanaque .dia {
+  min-width: 1.6ch;
+  color: var(--tinta);
+  font-size: 2rem;
+  text-align: right;
+}
+
+.almanaque .semana,
+.almanaque .mes {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-stretch: var(--ancho-display);
+  text-transform: capitalize;
+}
+
+.almanaque .semana {
+  color: var(--tinta-2);
+}
+
+.almanaque .semana.domingo {
+  color: var(--folio);
+}
+
+.almanaque .mes {
+  margin-top: 0.2rem;
+  color: var(--tinta-3);
 }
 
 .contenido {
   padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
-}
-
-/* ---------- Cambio de sección ---------- */
-.seccion-enter-active {
-  transition:
-    opacity 180ms var(--ease-out),
-    transform 180ms var(--ease-out);
-}
-
-.seccion-leave-active {
-  transition: opacity 100ms ease;
-}
-
-.seccion-enter-from {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.seccion-leave-to {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .seccion-enter-from {
-    transform: none;
-  }
 }
 
 /* ---------- Ayuda ---------- */
@@ -682,8 +721,8 @@ onBeforeUnmount(() => {
 
 .ayuda-leave-active {
   transition:
-    opacity 150ms var(--ease-out),
-    transform 150ms var(--ease-out);
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out);
 }
 
 .ayuda-enter-from,
@@ -706,95 +745,65 @@ onBeforeUnmount(() => {
   }
 }
 
-/* ---------- Línea de metro: cada sección es una estación ---------- */
-.linea {
-  --parada: 2rem;
-  --eje: calc(1rem + var(--parada) / 2);
-}
-
+/* ---------- Menú: renglones con un marcador que se desliza a la sección activa ---------- */
 .tramo {
   position: relative;
-}
-
-/* El trazo de la línea corre detrás de las estaciones de cada tramo */
-.tramo::before {
-  content: '';
-  position: absolute;
-  top: calc(2.6rem + var(--parada) / 2);
-  bottom: calc(0.25rem + var(--parada) / 2);
-  left: calc(var(--parada) / 2 - 1.5px);
-  width: 3px;
-  border-radius: 2px;
-  background: var(--marca-200);
+  z-index: 1;
 }
 
 .estacion {
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 2.75rem;
+  height: 2.5rem;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.3rem 0.5rem 0.3rem 0;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   background: transparent;
-  color: #475569;
+  color: var(--tinta-2);
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 550;
   text-align: left;
   cursor: pointer;
 }
 
-.parada {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  width: var(--parada);
-  height: var(--parada);
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 0.6rem;
-  background: #fff;
-  box-shadow: inset 0 0 0 2px var(--marca-300);
-  color: var(--marca-700);
-  transition:
-    background-color 200ms ease,
-    box-shadow 200ms ease,
-    color 200ms ease;
+.estacion .icono {
+  color: var(--tinta-3);
+  transition: color 140ms ease;
 }
 
 .estacion.activa {
-  color: #0f172a;
+  color: var(--marca-900);
+  font-weight: 650;
 }
 
-.estacion.activa .parada {
-  background: transparent;
-  box-shadow: none;
-  color: #fff;
+.estacion.activa .icono {
+  color: var(--marca-700);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .estacion:not(.activa):hover {
-    color: #0f172a;
+    background: var(--papel);
+    color: var(--tinta);
   }
 
-  .estacion:not(.activa):hover .parada {
-    box-shadow: inset 0 0 0 2px var(--marca-600);
+  .estacion:not(.activa):hover .icono {
+    color: var(--tinta-2);
   }
 }
 
-/* La estación llena que viaja por la línea */
 .marcador {
   position: absolute;
   top: 0;
   left: 1rem;
-  z-index: 1;
-  width: var(--parada);
-  height: var(--parada);
-  border-radius: 0.6rem;
-  background: var(--marca-600);
+  right: 1rem;
+  z-index: 0;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--marca-100);
   opacity: 0;
   pointer-events: none;
 }
@@ -805,13 +814,13 @@ onBeforeUnmount(() => {
 
 .marcador.listo {
   transition:
-    transform 200ms var(--ease-in-out),
-    opacity 150ms ease;
+    transform 220ms var(--ease-out),
+    opacity 140ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marcador.listo {
-    transition: opacity 150ms ease;
+    transition: opacity 140ms ease;
   }
 
   .riel {
@@ -819,7 +828,7 @@ onBeforeUnmount(() => {
   }
 }
 
-/* ---------- Punto de venta: la terminal, en el color del negocio ---------- */
+/* ---------- Punto de venta: la tecla grande de la caja, en el color del negocio ---------- */
 .btn-vender {
   display: flex;
   width: 100%;
@@ -829,12 +838,13 @@ onBeforeUnmount(() => {
   gap: 0.55rem;
   padding: 0.7rem 1rem;
   border: 0;
-  border-radius: 0.875rem;
+  border-radius: 0.625rem;
   background: var(--marca-600);
   color: #fff;
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-stretch: var(--ancho-display);
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -847,7 +857,6 @@ onBeforeUnmount(() => {
 
 .btn-vender.activo {
   background: var(--marca-800);
-  box-shadow: inset 0 0 0 2px var(--marca-400);
 }
 
 .btn-vender-chico {
@@ -855,36 +864,93 @@ onBeforeUnmount(() => {
   min-height: 2.5rem;
   flex-shrink: 0;
   padding: 0.5rem 0.85rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
-/* ---------- Modo oscuro ---------- */
-html.oscuro .tramo::before {
-  background: color-mix(in oklab, var(--marca-700) 70%, #131a26);
-}
-
-html.oscuro .estacion {
-  color: #a3b1c6;
-}
-
-html.oscuro .estacion.activa,
-html.oscuro .estacion:not(.activa):hover {
-  color: #f1f5f9;
-}
-
-html.oscuro .parada {
-  background: #131a26;
-  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--marca-500) 70%, #131a26);
-  color: var(--marca-300);
-}
-
-html.oscuro .estacion.activa .parada {
-  background: transparent;
-  box-shadow: none;
+/* ---------- Ambiente vivo: el menú entero se pinta con el color del negocio ---------- */
+html[data-ambiente='vivo'] .riel {
   color: #fff;
 }
 
+html[data-ambiente='vivo'] .riel-tenue,
+html[data-ambiente='vivo'] .riel-icono,
+html[data-ambiente='vivo'] .estacion,
+html[data-ambiente='vivo'] .estacion .icono {
+  color: rgb(255 255 255 / 0.74);
+}
+
+html[data-ambiente='vivo'] .estacion.activa,
+html[data-ambiente='vivo'] .estacion.activa .icono {
+  color: #fff;
+}
+
+html[data-ambiente='vivo'] .marcador {
+  background: rgb(255 255 255 / 0.16);
+}
+
+html[data-ambiente='vivo'] .logo {
+  background: rgb(255 255 255 / 0.16);
+}
+
+html[data-ambiente='vivo'] .plan {
+  background: rgb(0 0 0 / 0.16);
+}
+
+html[data-ambiente='vivo'] .plan,
+html[data-ambiente='vivo'] .negocio {
+  color: #fff;
+}
+
+html[data-ambiente='vivo'] .plan .text-orange-700 {
+  color: #fed7aa;
+}
+
+html[data-ambiente='vivo'] .plan button {
+  color: #fff;
+  --tw-ring-color: rgb(255 255 255 / 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ambiente='vivo'] .plan button:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+html[data-ambiente='vivo'] .barra {
+  background: rgb(255 255 255 / 0.2);
+}
+
+html[data-ambiente='vivo'] .riel .btn-vender {
+  background: #fff;
+  color: var(--marca-800);
+}
+
+html[data-ambiente='vivo'] .riel .btn-vender.activo {
+  background: var(--marca-100);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ambiente='vivo'] .estacion:not(.activa):hover,
+  html[data-ambiente='vivo'] .riel-icono:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+  }
+}
+
+/* ---------- Modo oscuro ---------- */
+html.oscuro .estacion.activa {
+  color: var(--marca-100);
+}
+
+html.oscuro .estacion.activa .icono {
+  color: var(--marca-300);
+}
+
 html.oscuro .marcador {
+  background: color-mix(in oklab, var(--marca-600) 28%, var(--riel-fondo));
+}
+
+html.oscuro .logo {
   background: var(--marca-500);
 }
 </style>

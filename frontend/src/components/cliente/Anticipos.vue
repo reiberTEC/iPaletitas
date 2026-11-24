@@ -74,7 +74,7 @@ const porcentaje = (venta: Venta) => Math.round((pagadoDe(venta) / venta.total) 
           <div class="min-w-0">
             <p class="font-bold [overflow-wrap:anywhere] text-slate-900">{{ venta.anticipo?.cliente }}</p>
             <p class="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
-              <span>Ticket #{{ venta.folio }} · {{ fecha(venta.fecha) }}</span>
+              <span><span class="ip-folio">Nº {{ venta.folio }}</span> · {{ fecha(venta.fecha) }}</span>
               <span v-if="venta.anticipo?.telefono" class="inline-flex items-center gap-1">
                 <Phone class="size-3" />{{ venta.anticipo.telefono }}
               </span>

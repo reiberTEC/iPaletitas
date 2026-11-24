@@ -207,7 +207,7 @@ function alAbonar(venta: Venta) {
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-display text-lg font-semibold">Venta actual</h3>
-            <p class="text-xs text-slate-500 tabular-nums">Ticket #{{ estado.folioVenta }} · {{ plural(piezas, 'pieza', 'piezas') }}</p>
+            <p class="text-xs text-slate-500 tabular-nums">Ticket <span class="ip-folio">Nº {{ estado.folioVenta }}</span> · {{ plural(piezas, 'pieza', 'piezas') }}</p>
           </div>
           <UiButton v-if="carrito.length" variant="ghost" size="sm" @click="vaciar">Vaciar</UiButton>
         </div>
@@ -362,7 +362,7 @@ function alAbonar(venta: Venta) {
   flex-shrink: 0;
   appearance: none;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: #d4cdc1;
   cursor: pointer;
   transition: background-color 160ms ease;
 }
@@ -376,7 +376,7 @@ function alAbonar(venta: Venta) {
   height: 1.1rem;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 1px 3px rgba(29, 26, 22, 0.3);
   transition: transform 160ms var(--ease-out);
 }
 
@@ -405,6 +405,6 @@ function alAbonar(venta: Venta) {
 }
 
 html.oscuro .interruptor:not(:checked) {
-  background: #2b3950;
+  background: #403930;
 }
 </style>

@@ -224,13 +224,13 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 .titulo {
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 900;
-  color: #0f172a;
+  color: #1d1a16;
   letter-spacing: -1px;
   margin-bottom: 0.4rem;
 }
 
 .subtitulo {
-  color: #475569;
+  color: #5c544a;
   font-size: 1.05rem;
 }
 
@@ -280,7 +280,7 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
   border-radius: 24px;
   border: 2px solid transparent;
   background: white;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+  box-shadow: 0 12px 30px rgba(29, 26, 22, 0.07);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -288,7 +288,7 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 .plan:focus-within .plan-tarjeta {
   transform: translateY(-6px);
   border-color: var(--acento);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 40px rgba(29, 26, 22, 0.12);
 }
 
 .plan.destacado .plan-tarjeta {
@@ -296,7 +296,7 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 }
 
 .plan-especial-super .plan-tarjeta {
-  background: linear-gradient(160deg, #1e293b, #0f172a);
+  background: linear-gradient(160deg, #2f2a24, #1d1a16);
   color: white;
 }
 
@@ -312,16 +312,16 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
   font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 6px 14px rgba(29, 26, 22, 0.15);
 }
 
 .insignia-actual {
-  background: #0f172a;
+  background: #1d1a16;
 }
 
 .plan-especial-super .insignia-actual {
   background: var(--acento);
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .plan-nombre {
@@ -333,13 +333,13 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 
 .plan-lema {
   min-height: 2.6em;
-  color: #64748b;
+  color: #786f63;
   font-size: 0.95rem;
   line-height: 1.35;
 }
 
 .plan-especial-super .plan-lema {
-  color: #cbd5e1;
+  color: #d4cdc1;
 }
 
 .plan-precio {
@@ -352,7 +352,7 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 .monto {
   font-size: 2.6rem;
   font-weight: 900;
-  color: #0f172a;
+  color: #1d1a16;
   letter-spacing: -1px;
 }
 
@@ -361,12 +361,12 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 }
 
 .periodo {
-  color: #64748b;
+  color: #786f63;
   font-size: 0.9rem;
 }
 
 .plan-especial-super .periodo {
-  color: #94a3b8;
+  color: #a59d90;
 }
 
 .btn-plan {
@@ -393,20 +393,20 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 }
 
 .plan-especial-super .btn-plan:not(:disabled) {
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .incluye {
   margin: 1.5rem 0 0.8rem;
   font-size: 0.85rem;
   font-weight: 800;
-  color: #334155;
+  color: #463f37;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .plan-especial-super .incluye {
-  color: #e2e8f0;
+  color: #e7e2d9;
 }
 
 .funciones {
@@ -420,7 +420,7 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 .funciones li {
   position: relative;
   padding-left: 1.7rem;
-  color: #334155;
+  color: #463f37;
   font-size: 0.93rem;
   line-height: 1.4;
 }
@@ -443,24 +443,24 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 }
 
 .plan-especial-super .funciones li {
-  color: #e2e8f0;
+  color: #e7e2d9;
 }
 
 .plan-especial-super .funciones li::before {
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .nota {
   margin-top: 2rem;
   text-align: center;
   font-size: 0.85rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 /* Modal de confirmación */
 .confirmacion {
   text-align: center;
-  color: #334155;
+  color: #463f37;
   line-height: 1.6;
 }
 
@@ -473,7 +473,7 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 .confirmacion-detalle {
   margin-top: 0.6rem;
   font-size: 0.85rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 .btn {
@@ -486,19 +486,19 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
 }
 
 .btn-primario {
-  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+  background: linear-gradient(to bottom, var(--marca-500), var(--marca-600));
   color: white;
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
 
 .btn-secundario {
   background: white;
-  color: #334155;
-  border: 1.5px solid #e2e8f0;
+  color: #463f37;
+  border: 1.5px solid #e7e2d9;
 }
 
 .btn-secundario:hover {
-  background: #f1f5f9;
+  background: #f3f0ea;
 }
 
 /* Aviso */
@@ -509,10 +509,10 @@ onUnmounted(() => clearTimeout(temporizadorAviso))
   z-index: 1100;
   padding: 0.9rem 1.3rem;
   border-radius: 14px;
-  background: #0f172a;
+  background: #1d1a16;
   color: white;
   font-weight: 600;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 12px 30px rgba(29, 26, 22, 0.3);
 }
 
 .aviso-enter-active,

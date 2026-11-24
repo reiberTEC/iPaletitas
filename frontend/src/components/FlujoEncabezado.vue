@@ -82,7 +82,7 @@ const pasos = ['Crear cuenta', 'Suscripción', 'Pago']
   right: 50%;
   width: 100%;
   height: 4px;
-  background: #d9dee6;
+  background: #ddd7cc;
 }
 
 .estacion.hecha + .estacion::before {
@@ -96,7 +96,7 @@ const pasos = ['Crear cuenta', 'Suscripción', 'Pago']
   place-items: center;
   width: 1.375rem;
   height: 1.375rem;
-  border: 4px solid #d9dee6;
+  border: 4px solid #ddd7cc;
   border-radius: 999px;
   background: #fff;
   color: #fff;
@@ -112,26 +112,26 @@ const pasos = ['Crear cuenta', 'Suscripción', 'Pago']
 }
 
 .estacion-nombre {
-  color: #64748b;
+  color: #786f63;
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .actual .estacion-nombre {
-  color: #0f172a;
+  color: #1d1a16;
   font-weight: 800;
 }
 
 .flujo-movil {
   margin: 0;
   padding: 0 1.25rem 0.75rem;
-  color: #475569;
+  color: #5c544a;
   font-size: 0.9375rem;
 }
 
 .flujo-movil strong {
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 @media (min-width: 768px) {

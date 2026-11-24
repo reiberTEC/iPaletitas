@@ -255,7 +255,7 @@ function suspender() {
           </thead>
           <tbody>
             <tr v-for="pago in pagos" :key="pago.id">
-              <td class="font-bold text-slate-900">F-{{ pago.folio }}</td>
+              <td class="ip-folio whitespace-nowrap">F-{{ pago.folio }}</td>
               <td>{{ pago.concepto }}</td>
               <td class="whitespace-nowrap">{{ fecha(pago.emitido) }}</td>
               <td>

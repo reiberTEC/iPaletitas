@@ -37,9 +37,9 @@
 }
 
 :root {
-  --color-background: #f9fafb;
-  --color-heading: #111827;
-  --color-text: #1f2937;
+  --color-background: var(--papel, #faf8f4);
+  --color-heading: var(--tinta, #1d1a16);
+  --color-text: var(--tinta, #1d1a16);
 }
 
 *,
@@ -65,9 +65,9 @@ body {
   color: var(--color-text);
   background: var(--color-background);
   transition:
-    color 0.5s,
-    background-color 0.5s;
-  line-height: 1.6;
+    color 240ms var(--ease-out),
+    background-color 240ms var(--ease-out);
+  line-height: 1.55;
   font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
   text-rendering: optimizeLegibility;

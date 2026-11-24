@@ -18,7 +18,7 @@ defineProps<{ titulo: string }>()
   text-align: center;
   background: white;
   border-radius: 24px;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 25px rgba(29, 26, 22, 0.06);
 }
 
 .icono {
@@ -28,7 +28,7 @@ defineProps<{ titulo: string }>()
   width: 72px;
   height: 72px;
   border-radius: 20px;
-  background: #eff6ff;
+  background: var(--marca-50);
   font-size: 2.2rem;
   margin-bottom: 1.2rem;
 }
@@ -36,12 +36,12 @@ defineProps<{ titulo: string }>()
 .titulo {
   font-size: 2.2rem;
   font-weight: 900;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 0.6rem;
 }
 
 .texto {
-  color: #64748b;
+  color: #786f63;
   line-height: 1.6;
 }
 </style>

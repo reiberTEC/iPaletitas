@@ -302,7 +302,7 @@ const guardar = () => {
   padding: 0.3rem;
   margin-bottom: 1.5rem;
   border-radius: 14px;
-  background: #f1f5f9;
+  background: #f3f0ea;
 }
 
 .pestana {
@@ -312,7 +312,7 @@ const guardar = () => {
   border: none;
   border-radius: 11px;
   background: transparent;
-  color: #64748b;
+  color: #786f63;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
@@ -321,8 +321,8 @@ const guardar = () => {
 
 .pestana.activa {
   background: white;
-  color: #2563eb;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  color: var(--marca-600);
+  box-shadow: 0 2px 8px rgba(29, 26, 22, 0.08);
 }
 
 .pestana-alerta {
@@ -351,7 +351,7 @@ const guardar = () => {
   gap: 0.4rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #334155;
+  color: #463f37;
 }
 
 .campo-ancho {
@@ -363,17 +363,17 @@ const guardar = () => {
 .campo input[type='tel'],
 .campo input[type='date'] {
   padding: 0.7rem 0.9rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #e7e2d9;
   border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 400;
-  color: #0f172a;
+  color: #1d1a16;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .campo input:focus {
-  border-color: #3b82f6;
+  border-color: var(--marca-500);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
@@ -392,7 +392,7 @@ const guardar = () => {
   align-items: center;
   gap: 0.7rem;
   font-weight: 500;
-  color: #475569;
+  color: #5c544a;
   cursor: pointer;
 }
 
@@ -407,7 +407,7 @@ const guardar = () => {
   height: 24px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: #cbd5e1;
+  background: #d4cdc1;
   transition: background 0.2s;
 }
 
@@ -439,7 +439,7 @@ const guardar = () => {
 .seccion-titulo {
   font-size: 1rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
   margin-bottom: 0.8rem;
 }
 
@@ -456,7 +456,7 @@ const guardar = () => {
   flex-direction: column;
   gap: 0.35rem;
   padding: 0.9rem;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #e7e2d9;
   border-radius: 14px;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
@@ -472,7 +472,7 @@ const guardar = () => {
 }
 
 .rol small {
-  color: #64748b;
+  color: #786f63;
   font-size: 0.8rem;
   line-height: 1.4;
 }
@@ -510,14 +510,14 @@ const guardar = () => {
   margin-left: auto;
   border: none;
   background: none;
-  color: #2563eb;
+  color: var(--marca-600);
   font-weight: 600;
   cursor: pointer;
 }
 
 .tabla-permisos-contenedor {
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e2d9;
   border-radius: 14px;
 }
 
@@ -531,12 +531,12 @@ const guardar = () => {
 .tabla-permisos td {
   padding: 0.65rem 0.8rem;
   text-align: center;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f3f0ea;
 }
 
 .tabla-permisos th {
-  background: #f8fafc;
-  color: #64748b;
+  background: #faf8f4;
+  color: #786f63;
   font-weight: 700;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -550,7 +550,7 @@ const guardar = () => {
 
 .tabla-permisos .modulo {
   font-weight: 600;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .tabla-permisos tbody tr:last-child td {
@@ -560,14 +560,14 @@ const guardar = () => {
 .tabla-permisos input[type='checkbox'] {
   width: 18px;
   height: 18px;
-  accent-color: #2563eb;
+  accent-color: var(--marca-600);
   cursor: pointer;
 }
 
 .nota {
   margin-top: 0.7rem;
   font-size: 0.8rem;
-  color: #64748b;
+  color: #786f63;
 }
 
 /* Botones del pie */
@@ -582,7 +582,7 @@ const guardar = () => {
 }
 
 .btn-primario {
-  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+  background: linear-gradient(to bottom, var(--marca-500), var(--marca-600));
   color: white;
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
@@ -593,12 +593,12 @@ const guardar = () => {
 
 .btn-secundario {
   background: white;
-  color: #334155;
-  border: 1.5px solid #e2e8f0;
+  color: #463f37;
+  border: 1.5px solid #e7e2d9;
 }
 
 .btn-secundario:hover {
-  background: #f1f5f9;
+  background: #f3f0ea;
 }
 
 @media (max-width: 600px) {

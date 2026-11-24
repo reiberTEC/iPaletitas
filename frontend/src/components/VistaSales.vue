@@ -116,35 +116,35 @@ const donutOptions = ref({
 
 <style scoped>
 .view-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
-.business-name { font-size: 3.5rem; font-weight: 900; color: #0f172a; letter-spacing: -1px; margin-bottom: 0.5rem; }
-.business-slogan { font-size: 1.1rem; color: #334155; font-weight: 300; }
-.business-slogan .optional { color: #64748b; }
+.business-name { font-size: 3.5rem; font-weight: 900; color: #1d1a16; letter-spacing: -1px; margin-bottom: 0.5rem; }
+.business-slogan { font-size: 1.1rem; color: #463f37; font-weight: 300; }
+.business-slogan .optional { color: #786f63; }
 
 .filters { display: flex; gap: 1rem; padding-top: 1rem; }
 .pill-select, .pill-btn { padding: 0.7rem 1.8rem; border-radius: 30px; font-weight: 500; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
 .pill-select { background: white; color: #4b5563; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-.pill-btn.blue { background: #2563eb; color: white; border: none; box-shadow: 0 4px 10px rgba(37,99,235,0.3); }
+.pill-btn.blue { background: var(--marca-600); color: white; border: none; box-shadow: 0 4px 10px rgba(37,99,235,0.3); }
 
 /* Grid de KPIs calcado de la imagen */
 .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
 .kpi-card { background: white; padding: 1.8rem 1.5rem; border-radius: 20px; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-.kpi-card.blue-card { background: #2563eb; color: white; box-shadow: 0 10px 20px rgba(37,99,235,0.2); }
+.kpi-card.blue-card { background: var(--marca-600); color: white; box-shadow: 0 10px 20px rgba(37,99,235,0.2); }
 
-.card-icon { position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: white; color: #2563eb;}
-.black-icon { background: #0f172a; color: white; }
-.blue-icon { background: #3b82f6; color: white; }
+.card-icon { position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: white; color: var(--marca-600);}
+.black-icon { background: #1d1a16; color: white; }
+.blue-icon { background: var(--marca-500); color: white; }
 
 .subtitle { font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 300; }
-.blue-card .subtitle { color: #dbeafe; }
-.kpi-card:not(.blue-card) .subtitle { color: #64748b; }
+.blue-card .subtitle { color: var(--marca-100); }
+.kpi-card:not(.blue-card) .subtitle { color: #786f63; }
 
 .value { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
 .blue-card .value { color: white; }
-.kpi-card:not(.blue-card) .value { color: #0f172a; }
+.kpi-card:not(.blue-card) .value { color: #1d1a16; }
 
 .trend { font-size: 0.75rem; font-weight: 300; }
-.blue-card .trend { color: #bfdbfe; }
-.kpi-card:not(.blue-card) .trend { color: #64748b; }
+.blue-card .trend { color: var(--marca-200); }
+.kpi-card:not(.blue-card) .trend { color: #786f63; }
 
 /* Grid de Gráficos (2/3 Líneas, 1/3 Dona) */
 .charts-grid { display: grid; grid-template-columns: 2fr 1.2fr; gap: 1.5rem; }
@@ -153,8 +153,8 @@ const donutOptions = ref({
 
 .donut-box { display: flex; align-items: center; justify-content: space-between; padding: 2rem; }
 .donut-info { display: flex; flex-direction: column; gap: 0.5rem; }
-.donut-title { font-size: 1rem; color: #64748b; font-weight: 400; }
-.donut-value { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem; }
-.btn-detalles { background: #3b82f6; color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 20px; font-weight: 500; cursor: pointer; width: fit-content; }
+.donut-title { font-size: 1rem; color: #786f63; font-weight: 400; }
+.donut-value { font-size: 2.2rem; font-weight: 800; color: #1d1a16; margin-bottom: 1rem; }
+.btn-detalles { background: var(--marca-500); color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 20px; font-weight: 500; cursor: pointer; width: fit-content; }
 .donut-wrapper { height: 160px; width: 160px; position: relative; }
 </style>

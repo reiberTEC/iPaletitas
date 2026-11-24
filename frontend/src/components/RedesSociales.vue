@@ -87,9 +87,9 @@ const redes = [
   min-width: 2.75rem;
   height: 2.75rem;
   padding: 0 0.9rem;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45);
-  color: #fff;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, currentColor 28%, transparent);
+  color: inherit;
   font-size: 0.95rem;
   font-weight: 600;
   transition:
@@ -103,7 +103,7 @@ const redes = [
 }
 
 .red:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -115,6 +115,7 @@ const redes = [
   .red:hover {
     background: var(--red);
     box-shadow: inset 0 0 0 1.5px var(--red);
+    color: #fff;
   }
 }
 </style>

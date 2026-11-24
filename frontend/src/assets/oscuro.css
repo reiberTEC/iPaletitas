@@ -8,8 +8,8 @@ html.oscuro {
   color-scheme: dark;
 
   /* El amarillo de la marca se vuelve azul */
-  --color-amber-50: color-mix(in oklab, var(--marca-900) 30%, #0b0f17);
-  --color-amber-100: color-mix(in oklab, var(--marca-900) 50%, #0b0f17);
+  --color-amber-50: color-mix(in oklab, var(--marca-900) 30%, #141210);
+  --color-amber-100: color-mix(in oklab, var(--marca-900) 50%, #141210);
   --color-amber-200: var(--marca-600);
   --color-amber-300: var(--marca-500);
   --color-amber-400: var(--marca-300);
@@ -21,24 +21,24 @@ html.oscuro {
 }
 
 /* Fondos */
-:where(html.oscuro) .bg-\[\#f6f8ff\] { background-color: #0b0f17; }
-:where(html.oscuro) .bg-white { background-color: #131a26; }
-:where(html.oscuro) .bg-white\/70 { background-color: rgb(15 21 34 / 0.7); }
-:where(html.oscuro) .bg-white\/75 { background-color: rgb(15 21 34 / 0.75); }
-:where(html.oscuro) .bg-white\/80 { background-color: rgb(15 21 34 / 0.8); }
-:where(html.oscuro) .bg-white\/85 { background-color: rgb(15 21 34 / 0.85); }
-:where(html.oscuro) .bg-white\/90 { background-color: rgb(15 21 34 / 0.9); }
-:where(html.oscuro) .bg-slate-50 { background-color: #080b12; }
-:where(html.oscuro) .bg-slate-50\/80 { background-color: rgb(8 11 18 / 0.8); }
-:where(html.oscuro) .bg-slate-100 { background-color: #161e2e; }
-:where(html.oscuro) .bg-slate-200 { background-color: #1f2a3d; }
-:where(html.oscuro) .bg-slate-300 { background-color: #2b3950; }
-:where(html.oscuro) .bg-slate-400 { background-color: #3b4a63; }
+:where(html.oscuro) .bg-\[\#faf8f4\] { background-color: #141210; }
+:where(html.oscuro) .bg-white { background-color: #1e1b17; }
+:where(html.oscuro) .bg-white\/70 { background-color: rgb(30 27 23 / 0.7); }
+:where(html.oscuro) .bg-white\/75 { background-color: rgb(30 27 23 / 0.75); }
+:where(html.oscuro) .bg-white\/80 { background-color: rgb(30 27 23 / 0.8); }
+:where(html.oscuro) .bg-white\/85 { background-color: rgb(30 27 23 / 0.85); }
+:where(html.oscuro) .bg-white\/90 { background-color: rgb(30 27 23 / 0.9); }
+:where(html.oscuro) .bg-slate-50 { background-color: #0f0d0b; }
+:where(html.oscuro) .bg-slate-50\/80 { background-color: rgb(15 13 11 / 0.8); }
+:where(html.oscuro) .bg-slate-100 { background-color: #24201c; }
+:where(html.oscuro) .bg-slate-200 { background-color: #302b25; }
+:where(html.oscuro) .bg-slate-300 { background-color: #403930; }
+:where(html.oscuro) .bg-slate-400 { background-color: #554c41; }
 :where(html.oscuro) .bg-slate-900 { background-color: var(--marca-600); }
-:where(html.oscuro) .bg-slate-950 { background-color: #0a1020; }
+:where(html.oscuro) .bg-slate-950 { background-color: #100e0c; }
 :where(html.oscuro) .bg-blue-50 { background-color: color-mix(in oklab, var(--marca-600) 12%, transparent); }
-:where(html.oscuro) .bg-blue-100 { background-color: color-mix(in oklab, var(--marca-900) 45%, #0b0f17); }
-:where(html.oscuro) .bg-blue-200 { background-color: color-mix(in oklab, var(--marca-800) 55%, #0b0f17); }
+:where(html.oscuro) .bg-blue-100 { background-color: color-mix(in oklab, var(--marca-900) 45%, #141210); }
+:where(html.oscuro) .bg-blue-200 { background-color: color-mix(in oklab, var(--marca-800) 55%, #141210); }
 :where(html.oscuro) .bg-emerald-50 { background-color: rgb(16 185 129 / 0.12); }
 :where(html.oscuro) .bg-emerald-100 { background-color: rgb(16 185 129 / 0.18); }
 :where(html.oscuro) .bg-rose-50 { background-color: rgb(244 63 94 / 0.12); }
@@ -50,17 +50,17 @@ html.oscuro {
 :where(html.oscuro) .to-slate-100 { --tw-gradient-to: var(--marca-600); }
 
 /* Bordes y anillos */
-:where(html.oscuro) .border-slate-100 { border-color: #182132; }
-:where(html.oscuro) .border-slate-200 { border-color: #1f2a3d; }
-:where(html.oscuro) .border-slate-200\/80 { border-color: rgb(31 42 61 / 0.8); }
-:where(html.oscuro) .border-slate-300 { border-color: #2b3950; }
+:where(html.oscuro) .border-slate-100 { border-color: #27231e; }
+:where(html.oscuro) .border-slate-200 { border-color: #302b25; }
+:where(html.oscuro) .border-slate-200\/80 { border-color: rgb(48 43 37 / 0.8); }
+:where(html.oscuro) .border-slate-300 { border-color: #403930; }
 :where(html.oscuro) .border-white\/60 { border-color: rgb(255 255 255 / 0.06); }
 :where(html.oscuro) .border-blue-200,
 :where(html.oscuro) .border-blue-200\/80 { border-color: var(--marca-900); }
-:where(html.oscuro) .divide-slate-100 > :not(:last-child) { border-color: #182132; }
-:where(html.oscuro) .ring-slate-100 { --tw-ring-color: #182132; }
-:where(html.oscuro) .ring-slate-200 { --tw-ring-color: #1f2a3d; }
-:where(html.oscuro) .ring-slate-200\/70 { --tw-ring-color: rgb(31 42 61 / 0.7); }
+:where(html.oscuro) .divide-slate-100 > :not(:last-child) { border-color: #27231e; }
+:where(html.oscuro) .ring-slate-100 { --tw-ring-color: #27231e; }
+:where(html.oscuro) .ring-slate-200 { --tw-ring-color: #302b25; }
+:where(html.oscuro) .ring-slate-200\/70 { --tw-ring-color: rgb(48 43 37 / 0.7); }
 :where(html.oscuro) .ring-blue-100 { --tw-ring-color: var(--marca-950); }
 :where(html.oscuro) .ring-amber-200 { --tw-ring-color: var(--marca-900); }
 :where(html.oscuro) .ring-orange-200 { --tw-ring-color: rgb(249 115 22 / 0.3); }
@@ -69,12 +69,12 @@ html.oscuro {
 
 /* Textos */
 :where(html.oscuro) .text-slate-950,
-:where(html.oscuro) .text-slate-900 { color: #f1f5f9; }
-:where(html.oscuro) .text-slate-800 { color: #e2e8f0; }
-:where(html.oscuro) .text-slate-700 { color: #cbd5e1; }
-:where(html.oscuro) .text-slate-600 { color: #a3b1c6; }
-:where(html.oscuro) .text-slate-500 { color: #8a97ab; }
-:where(html.oscuro) .text-slate-400 { color: #7c8aa0; }
+:where(html.oscuro) .text-slate-900 { color: #f3f0ea; }
+:where(html.oscuro) .text-slate-800 { color: #e7e2d9; }
+:where(html.oscuro) .text-slate-700 { color: #d4cdc1; }
+:where(html.oscuro) .text-slate-600 { color: #b3aa9c; }
+:where(html.oscuro) .text-slate-500 { color: #9a9183; }
+:where(html.oscuro) .text-slate-400 { color: #8a8275; }
 :where(html.oscuro) .text-blue-600,
 :where(html.oscuro) .text-blue-700 { color: var(--marca-400); }
 :where(html.oscuro) .text-blue-700\/70 { color: color-mix(in oklab, var(--marca-400) 70%, transparent); }
@@ -90,13 +90,13 @@ html.oscuro {
 :where(html.oscuro) .text-orange-800,
 :where(html.oscuro) .text-orange-900 { color: #fed7aa; }
 :where(html.oscuro) .text-rose-800 { color: #fda4af; }
-:where(html.oscuro) .text-slate-300 { color: #3b4a63; }
+:where(html.oscuro) .text-slate-300 { color: #554c41; }
 :where(html.oscuro) .text-amber-300 { color: var(--marca-400); }
 :where(html.oscuro) .text-amber-300\/80 { color: color-mix(in oklab, var(--marca-400) 80%, transparent); }
 
 /* Estados hover */
-:where(html.oscuro) .hover\:bg-slate-100:hover { background-color: #161e2e; }
-:where(html.oscuro) .hover\:bg-slate-100\/80:hover { background-color: rgb(22 30 46 / 0.8); }
+:where(html.oscuro) .hover\:bg-slate-100:hover { background-color: #24201c; }
+:where(html.oscuro) .hover\:bg-slate-100\/80:hover { background-color: rgb(36 32 28 / 0.8); }
 :where(html.oscuro) .hover\:bg-blue-50:hover { background-color: color-mix(in oklab, var(--marca-600) 16%, transparent); }
 :where(html.oscuro) .hover\:bg-blue-50\/50:hover { background-color: color-mix(in oklab, var(--marca-600) 10%, transparent); }
 :where(html.oscuro) .hover\:bg-blue-100:hover { background-color: color-mix(in oklab, var(--marca-600) 22%, transparent); }

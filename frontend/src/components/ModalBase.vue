@@ -70,7 +70,7 @@ onUnmounted(() => window.removeEventListener('keydown', cerrarConEscape))
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(29, 26, 22, 0.5);
   backdrop-filter: blur(3px);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -82,7 +82,7 @@ onUnmounted(() => window.removeEventListener('keydown', cerrarConEscape))
   flex-direction: column;
   background: white;
   border-radius: 22px;
-  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 25px 60px rgba(29, 26, 22, 0.3);
   outline: none;
   overflow: hidden;
 }
@@ -93,13 +93,13 @@ onUnmounted(() => window.removeEventListener('keydown', cerrarConEscape))
   justify-content: space-between;
   gap: 1rem;
   padding: 1.3rem 1.6rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e2d9;
 }
 
 .modal-titulo {
   font-size: 1.3rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .modal-cerrar {
@@ -108,8 +108,8 @@ onUnmounted(() => window.removeEventListener('keydown', cerrarConEscape))
   flex-shrink: 0;
   border: none;
   border-radius: 10px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f3f0ea;
+  color: #5c544a;
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
@@ -130,8 +130,8 @@ onUnmounted(() => window.removeEventListener('keydown', cerrarConEscape))
   justify-content: flex-end;
   gap: 0.8rem;
   padding: 1rem 1.6rem;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-top: 1px solid #e7e2d9;
+  background: #faf8f4;
 }
 
 .modal-enter-active,

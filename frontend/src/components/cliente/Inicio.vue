@@ -139,7 +139,7 @@ const datosVentas = computed<ChartData<'line'>>(() => {
         pointRadius: semana.value.map((_, i) => (i === ultimo ? 5 : 0)),
         pointHoverRadius: 6,
         pointBackgroundColor: trazo,
-        pointBorderColor: oscuro ? '#131a26' : '#ffffff',
+        pointBorderColor: oscuro ? '#1e1b17' : '#ffffff',
         pointBorderWidth: 2,
       },
     ],
@@ -162,7 +162,7 @@ const opcionesVentas = computed<ChartOptions<'line'>>(() => ({
       grace: '10%',
       border: { display: false },
       ticks: { display: false, maxTicksLimit: 5 },
-      grid: { color: tema.value === 'oscuro' ? '#1b2436' : '#eef1f5', drawTicks: false },
+      grid: { color: tema.value === 'oscuro' ? '#27231e' : '#ece7de', drawTicks: false },
     },
   },
 }))
@@ -295,21 +295,21 @@ const kpis = computed(() => [
   <div>
     <section
       :class="[
-        'saludo-hero mb-6 grid overflow-hidden rounded-3xl text-white',
+        'saludo-hero mb-6 grid overflow-hidden rounded-xl text-white',
         figuras && 'md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]',
       ]"
     >
       <div class="p-7 sm:p-10">
-        <UiBadge variant="outline">Sucursal {{ sucursalActiva?.nombre }}</UiBadge>
-        <h1 class="font-display mt-4 text-3xl font-semibold [overflow-wrap:anywhere] sm:text-4xl">
+        <p class="saludo-sucursal text-sm font-semibold">Sucursal {{ sucursalActiva?.nombre }}</p>
+        <h1 class="font-display mt-2 text-[2rem] leading-[1.02] font-bold [overflow-wrap:anywhere] sm:text-[2.75rem]">
           Bienvenido a {{ nombreNegocio }}
         </h1>
-        <p class="mt-2 max-w-[52ch]">Este es el resumen de tu negocio. ¿Qué quieres hacer ahora?</p>
-        <div v-if="puedeVer('venta') || puedeSurtir" class="mt-6 flex flex-wrap gap-3">
+        <p class="saludo-texto mt-3 max-w-[48ch]">Este es el resumen de tu negocio. ¿Qué quieres hacer ahora?</p>
+        <div v-if="puedeVer('venta') || puedeSurtir" class="mt-7 flex flex-wrap gap-2.5">
           <UiButton
             v-if="puedeVer('venta')"
             size="lg"
-            class="bg-white text-slate-900 hover:bg-blue-50"
+            class="bg-white text-slate-900 hover:bg-white/90"
             @click="$emit('ir', 'venta')"
           >
             <ShoppingCart class="size-5" />
@@ -319,7 +319,7 @@ const kpis = computed(() => [
             v-if="puedeSurtir"
             variant="outline"
             size="lg"
-            class="bg-transparent text-white ring-white/45 hover:bg-white/10 hover:text-white hover:ring-white/70"
+            class="bg-transparent text-white ring-white/40 hover:bg-white/10 hover:text-white"
             @click="$emit('ir', 'entradas')"
           >
             <PackagePlus class="size-5" />
@@ -335,24 +335,22 @@ const kpis = computed(() => [
 
     <div class="ip-tira sm:grid-cols-2 xl:grid-cols-4">
       <div v-for="kpi in kpis" :key="kpi.titulo" class="p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-3">
-          <p class="text-sm font-semibold text-slate-500">{{ kpi.titulo }}</p>
-          <span :class="['ip-picto size-8', { peligro: kpi.alerta }]" aria-hidden="true">
-            <component :is="kpi.icono" class="size-4" />
-          </span>
-        </div>
+        <p class="flex items-center gap-1.5 text-[13px] font-semibold text-slate-500">
+          <span v-if="kpi.alerta" class="size-1.5 rounded-full bg-rose-600" aria-hidden="true" />
+          {{ kpi.titulo }}
+        </p>
         <p :class="['ip-cifra mt-3', kpi.alerta ? 'text-rose-700' : 'text-slate-900']">{{ kpi.valor }}</p>
-        <p class="mt-1 text-xs text-slate-500">{{ kpi.detalle }}</p>
+        <p class="mt-2 text-xs text-slate-500">{{ kpi.detalle }}</p>
       </div>
     </div>
 
     <UiCard class="mt-6 p-6 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-display text-xl font-semibold sm:text-2xl">Crecimiento de tu negocio</h2>
-        <UiBadge variant="blue">Últimos 7 días</UiBadge>
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="font-display text-[1.625rem] leading-tight font-bold">Crecimiento de tu negocio</h2>
+        <p class="text-sm font-semibold text-slate-500">Últimos 7 días</p>
       </div>
 
-      <div class="columnas mt-6">
+      <div class="columnas mt-7">
         <article class="columna">
           <h3 class="columna-titulo">Resumen de ventas</h3>
           <p class="text-sm text-slate-500">
@@ -369,41 +367,41 @@ const kpis = computed(() => [
               <div class="relative h-[150px] w-full">
                 <Line :data="datosVentas" :options="opcionesVentas" aria-label="Ventas de los últimos 7 días" />
               </div>
-              <div class="mt-1 flex w-full justify-between text-[11px] font-semibold text-slate-500 capitalize">
+              <div class="mt-1.5 flex w-full justify-between text-[11px] font-semibold text-slate-500 capitalize">
                 <span v-for="dia in semana" :key="dia.etiqueta" :class="{ 'text-blue-700': dia.esHoy }">
                   {{ dia.esHoy ? 'Hoy' : dia.etiqueta.slice(0, 2) }}
                 </span>
               </div>
             </div>
           </div>
-          <p class="mb-4 text-center text-sm font-semibold text-slate-700">{{ mensajeVentas }}</p>
-          <UiButton v-if="puedeVer('historial')" class="mt-auto" @click="$emit('ir', 'historial')">
+          <p class="mb-4 text-sm font-semibold text-slate-700">{{ mensajeVentas }}</p>
+          <UiButton v-if="puedeVer('historial')" variant="outline" class="mt-auto" @click="$emit('ir', 'historial')">
             Ver historial de ventas
           </UiButton>
         </article>
 
         <article class="columna">
-          <h3 class="columna-titulo text-center">Más vendido</h3>
+          <h3 class="columna-titulo">Más vendido</h3>
           <img
             v-if="figuras"
             :src="figuras.celebra"
             alt=""
-            class="my-3 max-h-[200px] w-full max-w-[220px] object-contain"
+            class="my-3 max-h-[200px] w-full max-w-[220px] self-center object-contain"
           />
-          <p v-if="paletaDelDia" class="mb-5 text-center text-sm text-slate-600">
-            <strong class="text-slate-900">{{ paletaDelDia.nombre }}</strong>
-            · {{ plural(paletaDelDia.cantidad, 'pieza', 'piezas') }} {{ paletaDelDia.periodo }}
+          <p v-if="paletaDelDia" class="mb-5 text-sm text-slate-600">
+            <strong class="estrella font-display block text-[1.375rem] leading-tight text-slate-900">{{ paletaDelDia.nombre }}</strong>
+            {{ plural(paletaDelDia.cantidad, 'pieza', 'piezas') }} {{ paletaDelDia.periodo }}
           </p>
-          <p v-else class="mb-5 text-center text-sm text-slate-500">Aún no hay ventas. ¡Haz la primera!</p>
-          <UiButton v-if="puedeVer('productos')" class="mt-auto" @click="$emit('ir', 'productos')">
+          <p v-else class="mb-5 text-sm text-slate-500">Aún no hay ventas. ¡Haz la primera!</p>
+          <UiButton v-if="puedeVer('productos')" variant="outline" class="mt-auto" @click="$emit('ir', 'productos')">
             Analizar productos
           </UiButton>
         </article>
 
         <article class="columna">
           <h3 class="columna-titulo">Alertas y oportunidades</h3>
-          <div class="mt-4 mb-5 flex w-full flex-1 items-center gap-3">
-            <ul class="flex min-w-0 flex-1 list-none flex-col gap-2 p-0">
+          <div class="mt-3 mb-5 flex w-full flex-1 items-center gap-3">
+            <TransitionGroup tag="ul" name="renglon" class="flex min-w-0 flex-1 list-none flex-col gap-1.5 p-0">
               <li v-for="alerta in alertas" :key="alerta.titulo" :class="['alerta', alerta.tipo]">
                 <span class="alerta-icono" aria-hidden="true">
                   <component :is="iconoAlerta[alerta.tipo]" class="size-4" />
@@ -413,7 +411,7 @@ const kpis = computed(() => [
                   <span>{{ alerta.detalle }}</span>
                 </span>
               </li>
-            </ul>
+            </TransitionGroup>
             <img
               v-if="figuras"
               :src="figuras.piensa"
@@ -427,14 +425,14 @@ const kpis = computed(() => [
     </UiCard>
 
     <UiCard class="mt-6 overflow-hidden">
-      <div class="flex items-center justify-between p-6 pb-4">
-        <h3 class="font-display text-lg font-semibold">Últimas ventas</h3>
+      <div class="flex items-center justify-between px-6 pt-6 pb-3">
+        <h3 class="font-display text-[1.375rem] leading-tight font-bold">Últimas ventas</h3>
         <UiButton v-if="puedeVer('historial')" variant="ghost" size="sm" @click="$emit('ir', 'historial')">
           Ver historial
           <ArrowRight class="size-4" />
         </UiButton>
       </div>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto px-2 pb-2">
         <table class="ip-table">
           <thead>
             <tr>
@@ -447,8 +445,8 @@ const kpis = computed(() => [
           </thead>
           <tbody>
             <tr v-for="venta in ultimas" :key="venta.id" class="cursor-pointer" @click="ventaVista = venta">
-              <td class="font-bold text-slate-900">#{{ venta.folio }}</td>
-              <td class="whitespace-nowrap">{{ hora(venta.fecha) }}</td>
+              <td class="ip-folio whitespace-nowrap">Nº {{ venta.folio }}</td>
+              <td class="whitespace-nowrap text-slate-600">{{ hora(venta.fecha) }}</td>
               <td>
                 <span class="block max-w-xs truncate" :title="venta.partidas.map((p) => p.nombre).join(', ')">
                   {{ venta.partidas.map((p) => p.nombre).join(', ') }}
@@ -472,7 +470,15 @@ const kpis = computed(() => [
 <style scoped>
 .saludo-hero {
   background: var(--saludo-fondo, var(--marca-600));
-  transition: background 420ms var(--ease-out);
+  transition: background-color 320ms var(--ease-out);
+}
+
+.saludo-sucursal {
+  color: rgb(255 255 255 / 0.72);
+}
+
+.saludo-texto {
+  color: rgb(255 255 255 / 0.86);
 }
 
 .figura-saludo {
@@ -519,26 +525,26 @@ const kpis = computed(() => [
 .columnas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 2rem;
+  gap: 2.5rem;
 }
 
 .columna {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .columna-titulo {
   align-self: stretch;
   margin-bottom: 0.25rem;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
+  color: var(--tinta-3);
+  font-size: 0.8125rem;
+  font-weight: 650;
 }
 
-.ip-picto.peligro {
-  background: #e11d48;
+.estrella {
+  font-stretch: var(--ancho-display);
 }
 
 /* Alertas: el ícono lleva el color del aviso; el fondo es un solo tono, sin filos de color */
@@ -546,15 +552,16 @@ const kpis = computed(() => [
   display: flex;
   gap: 0.65rem;
   align-items: flex-start;
+  width: 100%;
   padding: 0.65rem 0.75rem;
-  border-radius: 0.75rem;
-  color: #334155;
+  border-radius: 0.5rem;
+  color: var(--tinta-2);
   font-size: 0.8rem;
 }
 
 .alerta strong {
   display: block;
-  color: #0f172a;
+  color: var(--tinta);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
@@ -565,7 +572,7 @@ const kpis = computed(() => [
   height: 1.75rem;
   flex-shrink: 0;
   place-items: center;
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
   color: #fff;
 }
 
@@ -591,14 +598,6 @@ const kpis = computed(() => [
 
 .alerta.info .alerta-icono {
   background: var(--marca-600);
-}
-
-html.oscuro .alerta {
-  color: #cbd5e1;
-}
-
-html.oscuro .alerta strong {
-  color: #f1f5f9;
 }
 
 html.oscuro .alerta.peligro {

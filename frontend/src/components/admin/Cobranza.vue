@@ -135,7 +135,7 @@ onBeforeUnmount(() => clearTimeout(temporizador))
           </thead>
           <tbody>
             <tr v-for="pago in lista" :key="pago.id">
-              <td class="font-bold whitespace-nowrap text-slate-900">F-{{ pago.folio }}</td>
+              <td class="ip-folio whitespace-nowrap">F-{{ pago.folio }}</td>
               <td>
                 <button
                   type="button"

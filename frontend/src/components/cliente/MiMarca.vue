@@ -452,7 +452,7 @@ async function restablecer() {
 
 <style scoped>
 .zona {
-  background: #f1f5f9;
+  background: #f3f0ea;
   transition: background-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -461,11 +461,11 @@ async function restablecer() {
 }
 
 .zona.arrastrando {
-  background: color-mix(in oklab, var(--marca-600) 16%, #f1f5f9);
+  background: color-mix(in oklab, var(--marca-600) 16%, #f3f0ea);
 }
 
 .otro-color {
-  background: #f1f5f9;
+  background: #f3f0ea;
 }
 
 .opcion {
@@ -477,7 +477,7 @@ async function restablecer() {
   border: 0;
   border-radius: 6px;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -525,7 +525,7 @@ async function restablecer() {
 
 .opcion-nota {
   margin-top: 0.35rem;
-  color: #334155;
+  color: #463f37;
   font-size: 0.95rem;
   line-height: 1.35;
 }
@@ -559,7 +559,7 @@ async function restablecer() {
 .muestra[aria-checked='true'] {
   box-shadow:
     0 0 0 2px #fff,
-    0 0 0 4px #0f172a;
+    0 0 0 4px #1d1a16;
 }
 
 .selector {
@@ -597,13 +597,13 @@ async function restablecer() {
 }
 
 .vista-marco {
-  background: #f8fafc;
+  background: #faf8f4;
   transition: background-color 240ms ease;
 }
 
 .vista-riel {
   background: #fff;
-  border-color: #f1f5f9;
+  border-color: #f3f0ea;
   transition:
     background-color 240ms ease,
     border-color 240ms ease;
@@ -614,23 +614,21 @@ async function restablecer() {
 }
 
 .vista[data-ambiente-preview='tinte'] .vista-marco {
-  background: color-mix(in oklab, var(--marca-50) 92%, #f8fafc);
+  background: color-mix(in oklab, var(--marca-50) 92%, #faf8f4);
 }
 
 .vista[data-ambiente-preview='tinte'] .vista-riel {
   background: color-mix(in oklab, var(--marca-50) 55%, #fff);
-  border-color: color-mix(in oklab, var(--marca-200) 55%, #f1f5f9);
+  border-color: color-mix(in oklab, var(--marca-200) 55%, #f3f0ea);
 }
 
 .vista[data-ambiente-preview='vivo'] .vista-marco {
-  background:
-    radial-gradient(180px 90px at 100% 0%, color-mix(in oklab, var(--marca-200) 55%, transparent), transparent 70%),
-    color-mix(in oklab, var(--marca-100) 48%, #f8fafc);
+  background: color-mix(in oklab, var(--marca-100) 50%, #f2eee7);
 }
 
 .vista[data-ambiente-preview='vivo'] .vista-riel {
-  background: color-mix(in oklab, var(--marca-100) 42%, #fff);
-  border-color: color-mix(in oklab, var(--marca-300) 45%, #f1f5f9);
+  background: var(--marca-700);
+  border-color: var(--marca-700);
 }
 
 .ambiente-muestra {
@@ -640,12 +638,12 @@ async function restablecer() {
   margin: 1rem 1rem 0;
   overflow: hidden;
   border-radius: 6px;
-  background: #f8fafc;
+  background: #faf8f4;
 }
 
 .ambiente-muestra-riel {
   background: #fff;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid #e7e2d9;
 }
 
 .ambiente-muestra-cuerpo {
@@ -663,40 +661,38 @@ async function restablecer() {
 }
 
 .ambiente-muestra[data-ambiente-preview='tinte'] {
-  background: color-mix(in oklab, var(--preview, var(--marca-600)) 12%, #f8fafc);
+  background: color-mix(in oklab, var(--preview, var(--marca-600)) 12%, #faf8f4);
 }
 
 .ambiente-muestra[data-ambiente-preview='tinte'] .ambiente-muestra-riel {
   background: color-mix(in oklab, var(--preview, var(--marca-600)) 10%, #fff);
-  border-color: color-mix(in oklab, var(--preview, var(--marca-600)) 22%, #e2e8f0);
+  border-color: color-mix(in oklab, var(--preview, var(--marca-600)) 22%, #e7e2d9);
 }
 
 .ambiente-muestra[data-ambiente-preview='vivo'] {
-  background:
-    radial-gradient(60px 40px at 100% 0%, color-mix(in oklab, var(--preview, var(--marca-600)) 28%, transparent), transparent),
-    color-mix(in oklab, var(--preview, var(--marca-600)) 18%, #f8fafc);
+  background: color-mix(in oklab, var(--preview, var(--marca-600)) 18%, #f2eee7);
 }
 
 .ambiente-muestra[data-ambiente-preview='vivo'] .ambiente-muestra-riel {
-  background: color-mix(in oklab, var(--preview, var(--marca-600)) 16%, #fff);
-  border-color: color-mix(in oklab, var(--preview, var(--marca-600)) 30%, #e2e8f0);
+  background: color-mix(in oklab, var(--preview, var(--marca-600)) 85%, #000);
+  border-color: transparent;
 }
 
 html.oscuro .zona,
 html.oscuro .otro-color,
 html.oscuro .opcion:not(.activa) {
   background: #1c2636;
-  color: #f8fafc;
+  color: #faf8f4;
 }
 
 html.oscuro .opcion:not(.activa) .opcion-nota {
-  color: #e2e8f0;
+  color: #e7e2d9;
 }
 
 html.oscuro .muestra[aria-checked='true'] {
   box-shadow:
-    0 0 0 2px #131a26,
-    0 0 0 4px #e2e8f0;
+    0 0 0 2px #1e1b17,
+    0 0 0 4px #e7e2d9;
 }
 
 @media (hover: hover) and (pointer: fine) {

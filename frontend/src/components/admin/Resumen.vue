@@ -107,7 +107,7 @@ const maxPlan = computed(() => Math.max(1, ...metricas.value.porPlan.map((p) => 
             <div class="mt-4 flex h-36 items-end gap-3">
               <div v-for="mes in metricas.altas" :key="mes.etiqueta" class="flex h-full flex-1 flex-col items-center justify-end gap-2">
                 <span class="text-xs font-bold text-slate-500">{{ mes.total }}</span>
-                <div class="w-full rounded-t-lg bg-gradient-to-t from-blue-700 to-blue-500" :style="{ height: `${Math.max(4, (mes.total / maxAltas) * 100)}%` }" />
+                <div class="w-full rounded-t-md bg-blue-600" :style="{ height: `${Math.max(4, (mes.total / maxAltas) * 100)}%` }" />
                 <span class="text-xs font-semibold text-slate-400 capitalize">{{ mes.etiqueta }}</span>
               </div>
             </div>
@@ -174,7 +174,7 @@ const maxPlan = computed(() => Math.max(1, ...metricas.value.porPlan.map((p) => 
           >
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-semibold">{{ pago.negocio }}</p>
-              <p class="text-xs text-slate-400">F-{{ pago.folio }} · {{ pago.concepto }}</p>
+              <p class="text-xs text-slate-500"><span class="ip-folio">F-{{ pago.folio }}</span> · {{ pago.concepto }}</p>
             </div>
             <EstadoBadge :estado="pago.estado" />
             <span class="w-24 text-right text-sm font-bold">{{ dinero(pago.monto) }}</span>

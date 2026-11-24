@@ -135,7 +135,7 @@ button {
   overflow: hidden;
   border-radius: 1.25rem;
   background: #fff;
-  box-shadow: 0 24px 48px -16px rgb(15 23 42 / 0.35); /* taste-skill-ignore: ventana flotante */
+  box-shadow: 0 24px 48px -16px rgb(29 26 22 / 0.35); /* taste-skill-ignore: ventana flotante */
   transform-origin: bottom right;
 }
 
@@ -170,7 +170,7 @@ button {
   border: 2px solid var(--marca-600);
   border-radius: 0.75rem;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;

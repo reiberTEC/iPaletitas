@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <div :class="cn('rounded-2xl border border-slate-200 bg-white', $props.class)">
+  <div :class="cn('rounded-xl bg-white', $props.class)">
     <slot />
   </div>
 </template>

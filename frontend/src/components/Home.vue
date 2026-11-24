@@ -357,7 +357,7 @@ function subir() {
     <section class="hero" aria-labelledby="titulo-home">
       <header class="barra">
         <a href="#" class="marca" aria-label="iPaletitas, inicio" @click.prevent="subir">
-          <PaletaIcon variant="white" :size="30" />
+          <PaletaIcon variant="blue" :size="30" />
           <span class="font-display">iPaletitas</span>
         </a>
         <nav class="barra-enlaces" aria-label="Principal">
@@ -368,7 +368,7 @@ function subir() {
           <a href="#preguntas">Preguntas</a>
         </nav>
         <div class="flex items-center gap-1">
-          <TemaToggle class="text-white hover:bg-white/15 hover:text-white" />
+          <TemaToggle />
           <button type="button" class="barra-entrar ip-boton" @click="emit('irLogin')">Entrar</button>
         </div>
       </header>
@@ -466,19 +466,20 @@ function subir() {
     </section>
 
     <main>
-      <!-- Lo que ofrece: cada módulo es una estación de la línea -->
+      <!-- Lo que ofrece: cada módulo es un renglón de la nota -->
       <section id="ofrece" class="ofrece" aria-labelledby="titulo-ofrece">
         <div class="ofrece-cabeza" data-revela>
-          <h2 id="titulo-ofrece" class="seccion-titulo font-display">Todo tu negocio en una sola línea</h2>
+          <h2 id="titulo-ofrece" class="seccion-titulo font-display">Todo tu negocio en una sola nota</h2>
           <p class="ofrece-frase">
-            Desde que cobras hasta que revisas cuánto vendiste en el mes. Cada parada es un módulo que ya viene listo
+            Desde que cobras hasta que revisas cuánto vendiste en el mes. Cada renglón es un módulo que ya viene listo
             dentro del sistema.
           </p>
         </div>
         <ol class="estaciones-oferta">
           <li v-for="(modulo, i) in modulos" :key="modulo.nombre" data-revela :style="{ '--i': i % 4 }">
-            <span class="estacion-punto">
-              <component :is="modulo.icono" class="size-5" aria-hidden="true" />
+            <span class="estacion-punto" aria-hidden="true">
+              <span class="estacion-folio">{{ String(i + 1).padStart(2, '0') }}</span>
+              <component :is="modulo.icono" class="size-5" />
             </span>
             <h3 class="estacion-nombre font-display">{{ modulo.nombre }}</h3>
             <p class="estacion-texto">{{ modulo.texto }}</p>
@@ -834,10 +835,10 @@ function subir() {
 <style scoped>
 .home {
   --margen: clamp(1.25rem, 3vw, 2.5rem);
-  --suelo: #f5f6f8;
+  --suelo: var(--papel);
   --suelo-2: #ffffff;
-  --tinta: #0f172a;
-  --tinta-2: #334155;
+  --tinta: #1d1a16;
+  --tinta-2: #463f37;
   --display: clamp(2.5rem, 9vw, 3.5rem);
   --titulo: clamp(2rem, 3.6vw, 3.25rem);
   --lead: clamp(1.25rem, 1.8vw, 1.6rem);
@@ -870,8 +871,8 @@ function subir() {
   padding-inline: var(--margen);
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: 4rem;
-  background: var(--marca-600);
-  color: #fff;
+  background: var(--suelo);
+  color: var(--tinta);
   overflow: clip;
 }
 
@@ -919,8 +920,8 @@ function subir() {
 .barra-entrar {
   min-height: 2.75rem;
   padding: 0 1.1rem;
-  border: 2px solid #fff;
-  border-radius: 6px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 8px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -932,9 +933,10 @@ function subir() {
 .titular {
   margin-top: 2.5rem;
   font-size: var(--display);
+  font-stretch: var(--ancho-cifra);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -965,7 +967,7 @@ function subir() {
   border: 0;
   border-radius: 6px;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -1049,7 +1051,7 @@ function subir() {
 .hero-frase {
   max-width: 44ch;
   margin-top: 1.5rem;
-  color: var(--marca-50);
+  color: var(--tinta-2);
   font-size: 1.25rem;
   line-height: 1.5;
 }
@@ -1069,7 +1071,7 @@ function subir() {
   gap: 1rem;
   min-height: 3.5rem;
   padding: 0 1.5rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font: inherit;
   font-size: 1.125rem;
   font-weight: 700;
@@ -1079,14 +1081,14 @@ function subir() {
 
 .accion {
   border: 0;
-  background: #fff;
-  color: var(--marca-800);
+  background: var(--marca-600);
+  color: #fff;
 }
 
 .accion-secundaria {
-  border: 2px solid rgb(255 255 255 / 0.7);
+  border: 1.5px solid var(--linea-fuerte);
   background: transparent;
-  color: #fff;
+  color: var(--tinta);
 }
 
 .accion :deep(svg),
@@ -1096,7 +1098,7 @@ function subir() {
 
 .accion-nota {
   margin-top: 1rem;
-  color: var(--marca-100);
+  color: var(--tinta-3);
   font-size: 1rem;
 }
 
@@ -1107,7 +1109,7 @@ function subir() {
 }
 
 .hero-redes p {
-  color: var(--marca-100);
+  color: var(--tinta-3);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -1124,9 +1126,8 @@ function subir() {
   position: relative;
   border-radius: 1rem;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   overflow: hidden;
-  box-shadow: 0 24px 48px -24px rgb(4 22 76 / 0.55);
 }
 
 .mini-barras {
@@ -1204,9 +1205,6 @@ function subir() {
     margin: 0;
   }
 
-  .pieza {
-    transform: rotate(-1.5deg);
-  }
 
   .pali {
     right: auto;
@@ -1239,93 +1237,61 @@ function subir() {
 
 .estaciones-oferta {
   display: grid;
-  margin-top: 3rem;
+  gap: 2.25rem 2rem;
+  margin-top: 3.5rem;
   padding: 0;
   list-style: none;
 }
 
 .estaciones-oferta li {
-  position: relative;
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  column-gap: 1rem;
-  padding-bottom: 1.75rem;
+  align-content: start;
 }
 
-/* La línea del metro une las estaciones; en celular corre hacia abajo */
-.estaciones-oferta li::before {
-  content: '';
-  position: absolute;
-  top: 2.75rem;
-  bottom: 0;
-  left: calc(1.375rem - 2px);
-  width: 4px;
-  background: var(--marca-600);
-}
-
-.estaciones-oferta li:last-child::before {
-  display: none;
-}
-
+/* Cada módulo es un renglón de la nota: folio rojo de almanaque y el ícono del módulo */
 .estacion-punto {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-row: span 2;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 4px solid var(--marca-600);
-  border-radius: 50%;
-  background: var(--suelo-2);
-  color: var(--marca-700);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 16rem;
+  color: var(--tinta-3);
+}
+
+.estacion-folio {
+  color: var(--folio);
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-stretch: var(--ancho-cifra);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 .estacion-nombre {
-  align-self: center;
-  font-size: 1.2rem;
+  margin-top: 0.9rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .estacion-texto {
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
+  max-width: 34ch;
   color: var(--tinta-2);
   font-size: 1rem;
   line-height: 1.5;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 640px) {
+  .estaciones-oferta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
   .estaciones-oferta {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     row-gap: 3rem;
-  }
-
-  .estaciones-oferta li {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 0 1.5rem 0 0;
-  }
-
-  /* En pantalla ancha cada fila es un tramo horizontal de la línea */
-  .estaciones-oferta li::before {
-    top: calc(1.375rem - 2px);
-    right: 0;
-    bottom: auto;
-    left: 2.75rem;
-    width: auto;
-    height: 4px;
-  }
-
-  .estaciones-oferta li:nth-child(4n)::before {
-    display: none;
-  }
-
-  .estacion-punto {
-    grid-row: auto;
-  }
-
-  .estacion-nombre {
-    margin-top: 1rem;
   }
 }
 
@@ -1335,7 +1301,7 @@ function subir() {
   display: grid;
   gap: 3rem;
   padding: var(--seccion) var(--margen);
-  background: var(--marca-50);
+  background: var(--suelo);
 }
 
 .historial-texto {
@@ -1354,8 +1320,7 @@ function subir() {
   padding: 1.5rem;
   border-radius: 1rem;
   background: #fff;
-  color: #0f172a;
-  box-shadow: 0 24px 48px -32px rgb(4 22 76 / 0.45);
+  color: #1d1a16;
 }
 
 .periodos {
@@ -1363,7 +1328,7 @@ function subir() {
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 8px;
-  background: #f1f5f9;
+  background: #f3f0ea;
 }
 
 .periodo {
@@ -1372,7 +1337,7 @@ function subir() {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #334155;
+  color: #463f37;
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -1413,7 +1378,7 @@ function subir() {
 }
 
 .grafica-etiqueta {
-  color: #64748b;
+  color: #786f63;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1431,7 +1396,7 @@ function subir() {
   margin-top: 0.4rem;
   overflow: hidden;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: #e7e2d9;
 }
 
 .top-medidor span {
@@ -1486,8 +1451,7 @@ function subir() {
   padding: 1.25rem;
   border-radius: 1rem;
   background: #fff;
-  color: #0f172a;
-  box-shadow: 0 24px 48px -32px rgb(4 22 76 / 0.45);
+  color: #1d1a16;
 }
 
 .tu-marca-vista :is(.bg-blue-600, .ring-blue-600, .text-blue-700) {
@@ -1640,7 +1604,7 @@ function subir() {
   padding: 1.4em 1.4em 0;
   border-radius: 1em 1em 0 0;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .ticket-cabeza {
@@ -1666,7 +1630,7 @@ function subir() {
 }
 
 .ticket-sub {
-  color: #475569;
+  color: #5c544a;
   font-size: 0.7em;
 }
 
@@ -1675,7 +1639,7 @@ function subir() {
   gap: 0.55em;
   margin-top: 1.1em;
   padding: 0.9em 0;
-  border-block: 1px dashed #cbd5e1;
+  border-block: 1px dashed #d4cdc1;
   list-style: none;
 }
 
@@ -1692,7 +1656,7 @@ function subir() {
 }
 
 .ticket-cant {
-  color: #475569;
+  color: #5c544a;
 }
 
 .ticket-nombre {
@@ -1706,6 +1670,7 @@ function subir() {
   justify-content: space-between;
   margin-top: 0.8em;
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-weight: 700;
 }
 
@@ -1723,6 +1688,7 @@ function subir() {
   color: #fff;
   font: inherit;
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-weight: 700;
   cursor: pointer;
 }
@@ -1739,7 +1705,7 @@ function subir() {
 
 .ticket-pie {
   padding: 1em 0 2.2em;
-  color: #475569;
+  color: #5c544a;
   font-size: 0.7em;
   text-align: center;
 }
@@ -1828,7 +1794,7 @@ function subir() {
   padding: 1rem;
   border-radius: 0.85rem;
   background: #fff;
-  color: #0f172a;
+  color: #1d1a16;
   transition: transform 150ms var(--ease-out);
 }
 
@@ -1838,7 +1804,7 @@ function subir() {
   margin-top: 0.6rem;
   overflow: hidden;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: #e7e2d9;
 }
 
 .medidor span {
@@ -1878,6 +1844,7 @@ function subir() {
   order: -1;
   max-width: 14ch;
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: var(--lead);
   font-weight: 600;
   line-height: 1.15;
@@ -2168,7 +2135,7 @@ function subir() {
   }
 
   .periodo:hover:not([aria-pressed='true']) {
-    background: #e2e8f0;
+    background: #e7e2d9;
   }
 
   .accion:hover svg {
@@ -2192,22 +2159,22 @@ function subir() {
 
 @media (prefers-reduced-motion: no-preference) {
   .renglon > span {
-    animation: renglon-sube 900ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+    animation: renglon-sube 520ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 60ms);
   }
 
   .entra {
-    animation: entra-sube 800ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 200ms);
+    animation: entra-sube 480ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 60ms + 160ms);
   }
 
   .con-revelado [data-revela] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
     transition:
-      opacity 700ms var(--ease-out),
-      transform 900ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 80ms);
+      opacity 380ms var(--ease-out),
+      transform 480ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
   }
 
   .con-revelado [data-revela].visto {
@@ -2218,7 +2185,7 @@ function subir() {
   /* La tarjeta de producto conserva su respuesta al hover una vez que entró */
   .con-revelado .producto[data-revela].visto {
     transition:
-      opacity 700ms var(--ease-out),
+      opacity 380ms var(--ease-out),
       transform 150ms var(--ease-out);
     transition-delay: 0ms;
   }
@@ -2266,7 +2233,7 @@ function subir() {
 @keyframes entra-sube {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(16px);
   }
 }
 

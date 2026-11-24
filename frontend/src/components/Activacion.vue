@@ -752,6 +752,7 @@ onMounted(async () => {
   background: var(--marca-100);
   color: var(--marca-800);
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: 1.25rem;
   font-weight: 800;
 }
@@ -764,7 +765,7 @@ onMounted(async () => {
   padding: 0;
   border: 0;
   background: none;
-  color: #475569;
+  color: #5c544a;
   font: inherit;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -797,8 +798,8 @@ onMounted(async () => {
 }
 
 .aviso-cancelado {
-  background: #f1f5f9;
-  color: #334155;
+  background: #f3f0ea;
+  color: #463f37;
 }
 
 .aviso-error {
@@ -812,8 +813,8 @@ onMounted(async () => {
   gap: 0.75rem;
   padding: 1rem;
   border-radius: 0.75rem;
-  background: #f8fafc;
-  color: #334155;
+  background: #faf8f4;
+  color: #463f37;
 }
 
 /* ---------- Bloques ---------- */
@@ -835,6 +836,7 @@ onMounted(async () => {
   margin-bottom: 1rem;
   padding: 0;
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -861,8 +863,8 @@ onMounted(async () => {
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   background: #fff;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-  color: #334155;
+  box-shadow: inset 0 0 0 1px #e7e2d9;
+  color: #463f37;
   cursor: pointer;
   transition: box-shadow 150ms ease;
 }
@@ -880,7 +882,7 @@ onMounted(async () => {
 
 @media (hover: hover) and (pointer: fine) {
   .metodo:not(.activo):hover {
-    box-shadow: inset 0 0 0 1px #94a3b8;
+    box-shadow: inset 0 0 0 1px #a59d90;
   }
 }
 
@@ -914,13 +916,13 @@ onMounted(async () => {
 
 .legal {
   margin: 0;
-  color: #475569;
+  color: #5c544a;
   font-size: 0.875rem;
   line-height: 1.6;
 }
 
 .legal strong {
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .cierre-acciones {
@@ -957,6 +959,7 @@ onMounted(async () => {
 
 .sello-dias strong {
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: 1rem;
 }
 
@@ -973,7 +976,7 @@ onMounted(async () => {
 .moneda {
   padding: 0.25rem 0.625rem;
   border-radius: 0.5rem;
-  box-shadow: inset 0 0 0 1px #cbd5e1;
+  box-shadow: inset 0 0 0 1px #d4cdc1;
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -1008,14 +1011,14 @@ onMounted(async () => {
 
 .pedido-nota {
   margin: 0.875rem 0 0;
-  color: #475569;
+  color: #5c544a;
   font-size: 0.875rem;
   line-height: 1.55;
   text-align: right;
 }
 
 .pedido-nota strong {
-  color: #0f172a;
+  color: #1d1a16;
 }
 
 .cupon {
@@ -1090,7 +1093,7 @@ onMounted(async () => {
 }
 
 .cuentas dt {
-  color: #475569;
+  color: #5c544a;
 }
 
 .cuentas dd {
@@ -1108,15 +1111,16 @@ onMounted(async () => {
 }
 
 .cuentas-total dt {
-  color: #0f172a;
+  color: #1d1a16;
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: 1.5rem;
   font-weight: 800;
 }
 
 .cuentas-total dt span {
   display: block;
-  color: #64748b;
+  color: #786f63;
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
@@ -1125,6 +1129,7 @@ onMounted(async () => {
 .cuentas-total dd {
   color: var(--marca-700);
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: 1.75rem;
   font-weight: 800;
 }
@@ -1144,7 +1149,7 @@ html.oscuro .cupon {
 html.oscuro .metodo {
   background: rgb(255 255 255 / 0.04);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
-  color: #e2e8f0;
+  color: #e7e2d9;
 }
 
 html.oscuro .metodo.activo {
@@ -1155,20 +1160,20 @@ html.oscuro .metodo.activo {
 
 html.oscuro .cuenta-avatar {
   background: rgb(96 165 250 / 0.16);
-  color: #dbeafe;
+  color: var(--marca-100);
 }
 
 html.oscuro .cuenta-cambiar,
 html.oscuro .legal,
 html.oscuro .pedido-nota,
 html.oscuro .cuentas dt {
-  color: #94a3b8;
+  color: #a59d90;
 }
 
 html.oscuro .legal strong,
 html.oscuro .pedido-nota strong,
 html.oscuro .cuentas-total dt {
-  color: #f1f5f9;
+  color: #f3f0ea;
 }
 
 html.oscuro .sello-garantia {
@@ -1212,7 +1217,7 @@ html.oscuro .aviso-demo {
 
 html.oscuro .aviso-cancelado {
   background: rgb(255 255 255 / 0.06);
-  color: #cbd5e1;
+  color: #d4cdc1;
 }
 
 html.oscuro .aviso-error {
@@ -1222,7 +1227,7 @@ html.oscuro .aviso-error {
 
 html.oscuro .stripe-info {
   background: rgb(255 255 255 / 0.04);
-  color: #cbd5e1;
+  color: #d4cdc1;
 }
 
 /* ---------- Éxito ---------- */
@@ -1235,7 +1240,7 @@ html.oscuro .stripe-info {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 4px solid #f5f6f8;
+  border: 4px solid #f5f2ec;
   border-radius: 999px;
   background: #059669;
   color: #fff;
@@ -1255,6 +1260,7 @@ html.oscuro .stripe-info {
 .clave-texto {
   color: #fff;
   font-family: var(--font-display);
+  font-stretch: var(--ancho-display);
   font-size: clamp(1rem, 3.6vw, 1.25rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
