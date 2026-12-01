@@ -8,6 +8,10 @@ Esquema alineado con el panel actual: cuentas, sucursales, usuarios, productos, 
 |---------|-----------|
 | `001_schema.sql` | Extensiones, tipos, tablas, índices y vista `v_stock_sucursal` |
 | `002_seed.sql` | Planes, cupones y staff `admin@ipaletitas.com` |
+| `011_demo_cafeteria_premium.sql` | Demo cafetería: plan Especial Super, 5 sucursales, 30 productos |
+| `012_demo_cafeteria_historial_empleados.sql` | Demo cafetería: empleados + historial de ventas |
+| `013_demo_cafeteria_equipo_por_sucursal.sql` | Demo: equipo distinto por sucursal + historial local |
+| `014_demo_cafeteria_entradas_proveedores.sql` | Demo: historial de entradas con proveedores |
 | `003_auth_pagos.sql` | Tokens de contraseña + columnas Stripe en `cuentas` (migración) |
 | `004_iconos_marca.sql` | Estilo de iconos en Mi marca (`paleta` / `genericos`) |
 | `005_producto_icono.sql` | Columna `icono` por producto |
@@ -45,6 +49,34 @@ Te pide la contraseña de `postgres`, crea la base `ipaletitas` y aplica el esqu
 - Contraseña: `ipaletitas-dev`
 
 Cámbiala antes de cualquier entorno real.
+
+## Demo cafetería (plan premium / Especial Super)
+
+Tras crear la base, aplica la semilla.
+
+**Si usas Docker (`compose.yaml`):**
+
+```powershell
+docker cp .\011_demo_cafeteria_premium.sql ipaletitas-database-1:/tmp/011.sql
+docker exec -e PGPASSWORD=ipaletitas-local ipaletitas-database-1 psql -U ipaletitas -d ipaletitas -f /tmp/011.sql
+```
+
+**Si usas Postgres local:**
+
+```powershell
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h 127.0.0.1 -d ipaletitas -f .\011_demo_cafeteria_premium.sql
+```
+
+- Correo: `cafe.premium@ejemplo.com`
+- Contraseña: `cafe-premium`
+- Negocio: Café Aroma+
+- Plan: `especial-super` (tope del catálogo)
+- 5 sucursales y 30 productos con existencias por sucursal
+- Empleados (gerente, 2 cajeros, almacén) e historial de ventas (~14 días)
+
+Después de `011`, aplica `012` y luego `013` (equipo distinto por sucursal).
+Contraseña de los empleados demo: `cafe-premium`.
+En Usuarios, el filtro por defecto es «Esta sucursal»: al cambiar de sucursal ves otro personal.
 
 ## Tablas principales
 

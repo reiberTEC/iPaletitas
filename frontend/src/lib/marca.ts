@@ -24,18 +24,19 @@ const LUZ: Record<Paso, number> = {
   900: 0.31,
   950: 0.23,
 }
+/* Un poco más de croma en medios/oscuros para que el color del logo se note en el panel. */
 const CROMA: Record<Paso, number> = {
-  50: 0.18,
-  100: 0.3,
-  200: 0.5,
-  300: 0.75,
-  400: 0.95,
-  500: 1,
-  600: 1,
-  700: 0.92,
-  800: 0.8,
-  900: 0.66,
-  950: 0.5,
+  50: 0.22,
+  100: 0.38,
+  200: 0.58,
+  300: 0.85,
+  400: 1.05,
+  500: 1.12,
+  600: 1.1,
+  700: 1.02,
+  800: 0.9,
+  900: 0.74,
+  950: 0.56,
 }
 
 type Rgb = [number, number, number]
@@ -100,7 +101,8 @@ function oklchAHex([L, C, h]: Oklch) {
 export function rampaDe(hex: string): Rampa {
   const [, C, h] = rgbAOklch(hexARgb(hex))
   // En un gris, negro o blanco el tono es ruido de redondeo: la línea sale neutra, sin tinte.
-  const croma = C < 0.015 ? 0 : Math.max(C, 0.02)
+  // Piso de croma más alto para que un logo teñido pinte el inicio con presencia real.
+  const croma = C < 0.015 ? 0 : Math.max(C, 0.045)
   return Object.fromEntries(PASOS.map((p) => [p, oklchAHex([LUZ[p], croma * CROMA[p], h])])) as Rampa
 }
 

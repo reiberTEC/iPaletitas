@@ -54,7 +54,7 @@ import {
   type Venta,
 } from '@/stores/negocio'
 import { dinero, hora, mismoDia, plural } from '@/lib/formato'
-import { rampaActual } from '@/lib/marca'
+import { logoEsClaro, rampaActual } from '@/lib/marca'
 import { textoTarjeta } from '@/lib/tarjeta'
 import { tema } from '@/lib/tema'
 
@@ -67,6 +67,17 @@ const puedeSurtir = computed(() => puede('entradas.crear'))
 const ventaVista = ref<Venta | null>(null)
 
 const nombreNegocio = computed(() => estado.licencia?.negocio?.trim() || 'tu negocio')
+const logoNegocio = computed(() => estado.marca?.logo || null)
+/** Muestrario vivo: al subir logo / cambiar color, el inicio muestra la paleta con presencia. */
+const muestrario = computed(() => {
+  const r = rampaActual.value
+  return [
+    { paso: '300', hex: r[300] },
+    { paso: '500', hex: r[500] },
+    { paso: '600', hex: r[600] },
+    { paso: '800', hex: r[800] },
+  ]
+})
 
 const deHoy = computed(() => ventasSucursal.value.filter((v) => mismoDia(v.fecha)))
 const totalHoy = computed(() => deHoy.value.reduce((suma, v) => suma + v.total, 0))
@@ -293,48 +304,100 @@ const kpis = computed(() => [
 
 <template>
   <div>
-    <section
-      :class="[
-        'saludo-hero mb-6 grid overflow-hidden rounded-xl text-white',
-        figuras && 'md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]',
-      ]"
-    >
-      <div class="p-7 sm:p-10">
-        <p class="saludo-sucursal text-sm font-semibold">Sucursal {{ sucursalActiva?.nombre }}</p>
-        <h1 class="font-display mt-2 text-[2rem] leading-[1.02] font-bold [overflow-wrap:anywhere] sm:text-[2.75rem]">
-          Bienvenido a {{ nombreNegocio }}
-        </h1>
-        <p class="saludo-texto mt-3 max-w-[48ch]">Este es el resumen de tu negocio. ¿Qué quieres hacer ahora?</p>
-        <div v-if="puedeVer('venta') || puedeSurtir" class="mt-7 flex flex-wrap gap-2.5">
-          <UiButton
-            v-if="puedeVer('venta')"
-            size="lg"
-            class="bg-white text-slate-900 hover:bg-white/90"
-            @click="$emit('ir', 'venta')"
-          >
-            <ShoppingCart class="size-5" />
-            Nueva venta
-          </UiButton>
-          <UiButton
-            v-if="puedeSurtir"
-            variant="outline"
-            size="lg"
-            class="bg-transparent text-white ring-white/40 hover:bg-white/10 hover:text-white"
-            @click="$emit('ir', 'entradas')"
-          >
-            <PackagePlus class="size-5" />
-            Registrar entrada
-          </UiButton>
-        </div>
+    <section class="saludo-hero mb-6 overflow-hidden text-white">
+      <div class="saludo-escena" aria-hidden="true">
+        <span class="orbe orbe-a" />
+        <span class="orbe orbe-b" />
+        <span class="orbe orbe-c" />
+        <span class="plano-3d" />
+        <span class="malla" />
       </div>
-      <div v-if="figuras" :class="['figura-saludo', figuras.id]" aria-hidden="true">
-        <img v-if="figuras.id === 'cafe'" :src="cafeEscena" alt="" class="escena" />
-        <img :src="figuras.saludo" alt="" class="personaje" />
+
+      <div
+        :class="[
+          'saludo-cuerpo relative z-[1] grid gap-6 p-7 sm:p-10',
+          'md:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.95fr)] md:items-center',
+        ]"
+      >
+        <div>
+          <p class="saludo-sucursal text-sm font-semibold tracking-wide">
+            Sucursal {{ sucursalActiva?.nombre }}
+          </p>
+          <h1 class="font-display mt-2 text-[2rem] leading-[1.02] font-bold [overflow-wrap:anywhere] sm:text-[2.85rem]">
+            Bienvenido a {{ nombreNegocio }}
+          </h1>
+          <p class="saludo-texto mt-3 max-w-[48ch] text-[1.05rem] leading-snug">
+            Este es el resumen de tu negocio. ¿Qué quieres hacer ahora?
+          </p>
+
+          <div class="muestrario mt-5" aria-label="Colores de tu marca">
+            <span
+              v-for="tono in muestrario"
+              :key="tono.paso"
+              class="muestra"
+              :style="{ background: tono.hex }"
+              :title="`Marca ${tono.paso}`"
+            />
+            <span class="muestrario-nota">
+              {{ logoNegocio ? 'Paleta tomada de tu logo' : 'Paleta de tu color de marca' }}
+            </span>
+          </div>
+
+          <div v-if="puedeVer('venta') || puedeSurtir" class="mt-7 flex flex-wrap gap-2.5">
+            <UiButton
+              v-if="puedeVer('venta')"
+              size="lg"
+              class="saludo-cta-principal"
+              @click="$emit('ir', 'venta')"
+            >
+              <ShoppingCart class="size-5" />
+              Nueva venta
+            </UiButton>
+            <UiButton
+              v-if="puedeSurtir"
+              variant="outline"
+              size="lg"
+              class="saludo-cta-secundaria"
+              @click="$emit('ir', 'entradas')"
+            >
+              <PackagePlus class="size-5" />
+              Registrar entrada
+            </UiButton>
+          </div>
+        </div>
+
+        <div class="saludo-escaparate" aria-hidden="true">
+          <div class="tarjeta-marca">
+            <div
+              :class="['logo-placa', logoNegocio && !logoEsClaro(logoNegocio) && 'logo-placa--clara']"
+            >
+              <img
+                v-if="logoNegocio"
+                :src="logoNegocio"
+                alt=""
+                class="logo-img"
+              />
+              <span v-else class="logo-iniciales">{{ nombreNegocio.slice(0, 2).toUpperCase() }}</span>
+            </div>
+            <div class="tarjeta-marca-meta">
+              <strong>{{ nombreNegocio }}</strong>
+              <span>{{ sucursalActiva?.nombre }}</span>
+            </div>
+            <div class="tarjeta-rampa">
+              <i v-for="tono in muestrario" :key="`r-${tono.paso}`" :style="{ background: tono.hex }" />
+            </div>
+          </div>
+
+          <div v-if="figuras" :class="['figura-saludo', figuras.id]">
+            <img v-if="figuras.id === 'cafe'" :src="cafeEscena" alt="" class="escena" />
+            <img :src="figuras.saludo" alt="" class="personaje" />
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="ip-tira sm:grid-cols-2 xl:grid-cols-4">
-      <div v-for="kpi in kpis" :key="kpi.titulo" class="p-5 sm:p-6">
+    <div class="ip-tira kpi-tira sm:grid-cols-2 xl:grid-cols-4">
+      <div v-for="kpi in kpis" :key="kpi.titulo" class="kpi-card p-5 sm:p-6">
         <p class="flex items-center gap-1.5 text-[13px] font-semibold text-slate-500">
           <span v-if="kpi.alerta" class="size-1.5 rounded-full bg-rose-600" aria-hidden="true" />
           {{ kpi.titulo }}
@@ -469,56 +532,312 @@ const kpis = computed(() => [
 
 <style scoped>
 .saludo-hero {
-  background: var(--saludo-fondo, var(--marca-600));
-  transition: background-color 320ms var(--ease-out);
+  --ease-saludo: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.15rem;
+  background:
+    linear-gradient(
+      145deg,
+      var(--marca-500) 0%,
+      var(--marca-700) 48%,
+      var(--marca-900) 100%
+    );
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.18) inset,
+    0 28px 56px -32px color-mix(in oklab, var(--marca-900) 70%, #000);
+  transition: background 380ms var(--ease-saludo), box-shadow 380ms var(--ease-saludo);
+  perspective: 1400px;
+}
+
+.saludo-escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.saludo-escena .orbe {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: saludo-flotar 12s ease-in-out infinite;
+}
+
+.orbe-a {
+  width: 42%;
+  height: 70%;
+  left: -8%;
+  top: -30%;
+  background: var(--marca-300);
+}
+
+.orbe-b {
+  width: 36%;
+  height: 55%;
+  right: -6%;
+  bottom: -28%;
+  background: var(--marca-400);
+  animation-delay: -4s;
+  opacity: 0.4;
+}
+
+.orbe-c {
+  width: 22%;
+  height: 36%;
+  left: 42%;
+  top: 48%;
+  background: #fff;
+  opacity: 0.16;
+  animation-delay: -7s;
+}
+
+.plano-3d {
+  position: absolute;
+  right: 6%;
+  top: 12%;
+  width: min(42%, 280px);
+  height: min(70%, 260px);
+  border: 1.5px solid rgb(255 255 255 / 0.22);
+  border-radius: 1.25rem;
+  transform: rotateX(58deg) rotateZ(-18deg);
+  box-shadow:
+    inset 0 0 0 18px rgb(255 255 255 / 0.05),
+    0 30px 40px -28px rgb(0 0 0 / 0.35);
+}
+
+.malla {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.35) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(600px) rotateX(62deg) scale(1.2);
+  transform-origin: center top;
 }
 
 .saludo-sucursal {
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(255 255 255 / 0.78);
 }
 
 .saludo-texto {
-  color: rgb(255 255 255 / 0.86);
+  color: rgb(255 255 255 / 0.9);
+}
+
+.muestrario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.muestra {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.4rem;
+  border: 1.5px solid rgb(255 255 255 / 0.45);
+  box-shadow:
+    0 8px 16px -10px rgb(0 0 0 / 0.45),
+    0 1px 0 rgb(255 255 255 / 0.35) inset;
+  transform: translateZ(0);
+  transition: transform 180ms var(--ease-saludo);
+}
+
+.muestra:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.muestrario-nota {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.saludo-cta-principal {
+  background: #fff !important;
+  color: var(--marca-900) !important;
+  box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.45);
+}
+
+.saludo-cta-secundaria {
+  background: rgb(255 255 255 / 0.1) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.42) !important;
+}
+
+.saludo-cta-secundaria:hover {
+  background: rgb(255 255 255 / 0.18) !important;
+  color: #fff !important;
+}
+
+.saludo-escaparate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  perspective: 1200px;
+}
+
+.tarjeta-marca {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 17.5rem);
+  padding: 1.1rem 1.15rem 1rem;
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 0.96);
+  color: #0f172a;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 28px 50px -28px rgb(0 0 0 / 0.55);
+  transform: rotateY(-12deg) rotateX(8deg) translateZ(24px);
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-saludo);
+}
+
+.saludo-escaparate:hover .tarjeta-marca {
+  transform: rotateY(-4deg) rotateX(3deg) translateZ(36px);
+}
+
+.logo-placa {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 0.85rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, var(--marca-500), var(--marca-800));
+  color: #fff;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.25rem;
+  box-shadow: 0 14px 24px -16px var(--marca-900);
+  overflow: hidden;
+}
+
+.logo-placa--clara {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.08);
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.45rem;
+}
+
+.logo-iniciales {
+  letter-spacing: -0.03em;
+}
+
+.tarjeta-marca-meta {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.tarjeta-marca-meta strong {
+  font-size: 1.05rem;
+  font-weight: 780;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-marca-meta span {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.tarjeta-rampa {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.tarjeta-rampa i {
+  display: block;
+  height: 0.55rem;
+  border-radius: 999px;
 }
 
 .figura-saludo {
-  position: relative;
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.35rem;
+  z-index: 3;
   display: none;
   align-items: flex-end;
   justify-content: center;
-  padding-inline: 1rem;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.28));
+  transform: translateZ(48px);
 }
 
 .figura-saludo .personaje {
   position: relative;
   z-index: 1;
-  height: 11rem;
+  height: 9.5rem;
   width: auto;
 }
 
 .figura-saludo.cafe {
-  padding: 0;
-  align-items: flex-end;
-  justify-content: flex-end;
+  right: 0;
+  bottom: 0;
 }
 
 .figura-saludo .escena {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  display: none;
 }
 
 .figura-saludo.cafe .personaje {
-  height: 9.5rem;
-  margin: 0 0.75rem 0.4rem 0;
+  height: 8.75rem;
 }
 
 @media (min-width: 768px) {
   .figura-saludo {
     display: flex;
+  }
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  box-shadow: 0 14px 28px -24px rgb(15 23 42 / 0.35);
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--marca-400), var(--marca-700));
+}
+
+@keyframes saludo-flotar {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 12px -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saludo-escena .orbe,
+  .tarjeta-marca,
+  .muestra {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

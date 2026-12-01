@@ -39,6 +39,7 @@ import {
   puedeAgregar,
   reactivarUsuario,
   sesionEsTitular,
+  sucursalActiva,
   resumenUso,
   type DatosUsuario,
   type Rol,
@@ -53,12 +54,27 @@ const totalPermisos = TODOS_LOS_PERMISOS.length
 
 const busqueda = ref('')
 const filtroRol = ref<Rol | ''>('')
+/** Por defecto solo el equipo de la sucursal activa; «todas» muestra la cuenta completa. */
+const filtroSucursal = ref<'activa' | 'todas'>('activa')
 const enlaceInvitacion = ref(avisoEnlace.value)
 if (avisoEnlace.value) avisoEnlace.value = ''
 const copiadoInvitacion = ref(false)
 
-const activos = computed(() => estado.usuarios.filter((u) => u.activo))
-const bajas = computed(() => estado.usuarios.filter((u) => !u.activo))
+const activos = computed(() => {
+  const lista = estado.usuarios.filter((u) => u.activo)
+  if (filtroSucursal.value === 'todas') return lista
+  const sid = sucursalActiva.value?.id
+  if (!sid) return lista
+  // Titular visible siempre; el resto solo si pertenece a la sucursal abierta.
+  return lista.filter((u) => esTitular(u) || u.sucursalId === sid)
+})
+const bajas = computed(() => {
+  const lista = estado.usuarios.filter((u) => !u.activo)
+  if (filtroSucursal.value === 'todas') return lista
+  const sid = sucursalActiva.value?.id
+  if (!sid) return lista
+  return lista.filter((u) => u.sucursalId === sid)
+})
 
 const filtrados = computed(() => {
   const texto = busqueda.value.trim().toLowerCase()
@@ -73,18 +89,25 @@ const filtrados = computed(() => {
   })
 })
 
-const hayFiltros = computed(() => !!(busqueda.value || filtroRol.value))
+const hayFiltros = computed(
+  () => !!(busqueda.value || filtroRol.value || filtroSucursal.value !== 'activa'),
+)
 
 function limpiarFiltros() {
   busqueda.value = ''
   filtroRol.value = ''
+  filtroSucursal.value = 'activa'
 }
 
 const indicadores = computed(() => {
   const equipo = activos.value.length
   const admins = activos.value.filter((u) => u.rol === 'Administrador').length
+  const alcance =
+    filtroSucursal.value === 'activa'
+      ? `En ${sucursalActiva.value?.nombre ?? 'esta sucursal'}`
+      : resumenUso('usuarios')
   return [
-    { titulo: 'Equipo total', valor: equipo, detalle: resumenUso('usuarios'), icono: Users },
+    { titulo: 'Equipo', valor: equipo, detalle: alcance, icono: Users },
     {
       titulo: 'Administradores',
       valor: admins,
@@ -192,7 +215,10 @@ const botonIcono =
 
 <template>
   <div>
-    <Encabezado titulo="Usuarios y accesos" descripcion="Administra a tu equipo, sus roles y lo que puede hacer en la plataforma.">
+    <Encabezado
+      titulo="Usuarios y accesos"
+      :descripcion="`Equipo de ${sucursalActiva?.nombre ?? 'tu sucursal'}. Cambia de sucursal arriba para ver otro personal.`"
+    >
       <UiButton v-if="puede('usuarios.crear')" :disabled="!puedeAgregar('usuarios')" @click="abrirNuevo">
         <UserPlus class="size-4" />
         Nuevo usuario
@@ -219,6 +245,10 @@ const botonIcono =
           <Search class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" />
           <input v-model="busqueda" type="search" class="ip-input ip-input-icono" placeholder="Buscar por nombre, correo o puesto" />
         </label>
+        <select v-model="filtroSucursal" class="ip-input w-auto! cursor-pointer" aria-label="Filtrar por sucursal">
+          <option value="activa">Esta sucursal</option>
+          <option value="todas">Todas las sucursales</option>
+        </select>
         <select v-model="filtroRol" class="ip-input w-auto! cursor-pointer" aria-label="Filtrar por rol">
           <option value="">Todos los roles</option>
           <option v-for="r in ROLES" :key="r.rol" :value="r.rol">{{ r.rol }}</option>
